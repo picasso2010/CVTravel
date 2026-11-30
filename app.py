@@ -28,7 +28,8 @@ st.set_page_config(
     page_icon="✈️",
     layout="wide",
     initial_sidebar_state="collapsed" if mobil_latogato_e() else "expanded"
-)alkalmaz_stilus("style.css")
+)
+alkalmaz_stilus("style.css")
 
 # Saját frissítési dátumok menetrendenként (igény szerint szabadon módosíthatók)
 MENETREND_DATUMOK = {
