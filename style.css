@@ -200,3 +200,38 @@ div[data-baseweb="input"] > div {
     color: #94a3b8 !important;
     text-align: right;
 }
+
+@media (max-width: 640px) {
+    html, body, [data-testid="stAppViewContainer"] {
+        font-size: 15px !important;
+    }
+
+    .main .block-container,
+    [data-testid="stMainBlockContainer"] {
+        max-width: 100% !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        padding-top: 1.25rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    /* Hosszú menüpontok tördelése, hogy ne vágja le a szöveget */
+    [data-testid="stSidebar"] div[role="radiogroup"] > label {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.35 !important;
+        padding: 10px 12px !important;
+    }
+
+    .taxi-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .taxi-phone-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

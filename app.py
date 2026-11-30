@@ -16,13 +16,23 @@ from megjelenes import (
     megjelenit_taxi_kartya,
 )
 
+def mobil_latogato_e() -> bool:
+    try:
+        headers = st.context.headers or {}
+        ua = headers.get("User-Agent", "").lower()
+        mobil_kulcsszavak = ("iphone", "android", "mobile", "webos", "ipod")
+        return any(kzo in ua for kzo in mobil_kulcsszavak)
+    except Exception:
+        return False
+
+IS_MOBILE = mobil_latogato_e()
+
 st.set_page_config(
     page_title="Utazás",
     page_icon="✈️",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed" if IS_MOBILE else "expanded"
 )
-
 alkalmaz_stilus("style.css")
 
 # Saját frissítési dátumok menetrendenként (igény szerint szabadon módosíthatók)
