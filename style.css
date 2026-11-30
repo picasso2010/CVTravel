@@ -216,14 +216,29 @@ div[data-baseweb="input"] > div {
     }
 
     /* Hosszú menüpontok tördelése, hogy ne vágja le a szöveget */
-[data-testid="stSidebar"] {
-    background-color: #181d24 !important;
-    border-right: 1px solid #2a3441 !important;
+/* Asztali nézet (769 px felett) */
+[data-testid="stSidebar"][aria-expanded="true"] {
     width: 35vw !important;
     min-width: 35vw !important;
     max-width: 35vw !important;
 }
 
+[data-testid="stSidebar"][aria-expanded="true"] > div:first-child {
+    width: 35vw !important;
+}
+
+/* Mobil nézet (768 px alatt) */
+@media (max-width: 768px) {
+    [data-testid="stSidebar"][aria-expanded="true"] {
+        width: 82vw !important;
+        min-width: 82vw !important;
+        max-width: 82vw !important;
+    }
+
+    [data-testid="stSidebar"][aria-expanded="true"] > div:first-child {
+        width: 82vw !important;
+    }
+}
 /* Az oldalsáv belső tartalmának igazítása */
 [data-testid="stSidebar"] > div:first-child {
     width: 35vw !important;
