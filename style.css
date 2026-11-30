@@ -101,6 +101,14 @@ div[data-baseweb="input"] > div {
     border-color: #38bdf8 !important;
 }
 
+/* Kör alakú logó az oldalsávban */
+[data-testid="stSidebar"] [data-testid="stImage"] img {
+    border-radius: 50% !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    border: 2px solid #38bdf8 !important;
+}
+
 /* APK letöltő kártya */
 .apk-box {
     background-color: #181d24;
