@@ -216,14 +216,18 @@ div[data-baseweb="input"] > div {
     }
 
     /* Hosszú menüpontok tördelése, hogy ne vágja le a szöveget */
-    [data-testid="stSidebar"] div[role="radiogroup"] > label {
-        white-space: normal !important;
-        overflow: visible !important;
-        text-overflow: clip !important;
-        line-height: 1.35 !important;
-        padding: 10px 12px !important;
-    }
+[data-testid="stSidebar"] {
+    background-color: #181d24 !important;
+    border-right: 1px solid #2a3441 !important;
+    width: 35vw !important;
+    min-width: 35vw !important;
+    max-width: 35vw !important;
+}
 
+/* Az oldalsáv belső tartalmának igazítása */
+[data-testid="stSidebar"] > div:first-child {
+    width: 35vw !important;
+}
     .taxi-header {
         flex-direction: column;
         align-items: flex-start;
