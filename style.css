@@ -21,9 +21,16 @@ html, body, [data-testid="stAppViewContainer"] {
     border-right: 1px solid #2a3441 !important;
 }
 
-h1, h2, h3, h4, p, label, div, span {
+h1, h2, h3, h4, p, label {
     color: #f1f5f9 !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Ne írja felül a Streamlit ikonok Material betűtípusát */
+[data-testid="stIconMaterial"],
+.material-symbols-rounded,
+.material-symbols-outlined {
+    font-family: 'Material Symbols Rounded', 'Material Symbols Outlined' !important;
 }
 
 h1 {
@@ -78,8 +85,9 @@ div[data-baseweb="input"] > div {
     margin-bottom: 0 !important;
     transition: background-color 0.15s ease, border-color 0.15s ease;
     cursor: pointer;
-    white-space: normal !important;
-    line-height: 1.35 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
 }
 
 [data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
@@ -200,20 +208,7 @@ div[data-baseweb="input"] > div {
     text-align: right;
 }
 
-/* Asztali nézet: 35%-os oldalsáv */
-@media (min-width: 769px) {
-    [data-testid="stSidebar"][aria-expanded="true"] {
-        width: 35vw !important;
-        min-width: 35vw !important;
-        max-width: 35vw !important;
-    }
-
-    [data-testid="stSidebar"][aria-expanded="true"] > div:first-child {
-        width: 35vw !important;
-    }
-}
-
-/* Mobil nézet */
+/* Mobil kijelzőkre szabott igazítások (kézi szélességállítás mellett) */
 @media (max-width: 768px) {
     html, body, [data-testid="stAppViewContainer"] {
         font-size: 15px !important;
@@ -228,14 +223,12 @@ div[data-baseweb="input"] > div {
         padding-bottom: 2.5rem !important;
     }
 
-    [data-testid="stSidebar"][aria-expanded="true"] {
-        width: 72vw !important;
-        min-width: 72vw !important;
-        max-width: 72vw !important;
-    }
-
-    [data-testid="stSidebar"][aria-expanded="true"] > div:first-child {
-        width: 72vw !important;
+    [data-testid="stSidebar"] div[role="radiogroup"] > label {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.35 !important;
+        padding: 10px 12px !important;
     }
 
     .taxi-header {
