@@ -34,7 +34,7 @@ alkalmaz_stilus("style.css")
 # Saját frissítési dátumok menetrendenként (igény szerint szabadon módosíthatók)
 MENETREND_DATUMOK = {
     "helyi": "2026-11-24",
-    "tavolsagi": "2026-11-24",
+    "tavolsagi": "2026-12-09",
     "szentgyorgy": "2026-11-24",
 }
 

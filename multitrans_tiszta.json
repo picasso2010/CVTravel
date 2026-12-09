@@ -1855,7 +1855,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -4088,7 +4088,7 @@
               {
                 "h": "06",
                 "m": [
-                  "22",
+                  "23",
                   "48"
                 ]
               },
@@ -4301,7 +4301,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -4310,7 +4310,7 @@
               {
                 "h": "06",
                 "m": [
-                  "22"
+                  "23"
                 ]
               }
             ]
@@ -10956,7 +10956,7 @@
               {
                 "h": "06",
                 "m": [
-                  "33"
+                  "34"
                 ]
               },
               {
@@ -11169,7 +11169,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -11178,7 +11178,7 @@
               {
                 "h": "06",
                 "m": [
-                  "33"
+                  "34"
                 ]
               }
             ]
@@ -13160,7 +13160,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -16982,27 +16982,6 @@
                 ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "num": "7B",
-        "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
-        "orare": [
-          {
-            "title": "Zile lucrătoare / Munkanapok",
-            "rows": [
-              {
-                "h": "06",
-                "m": [
-                  "36"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Sâmbătă & Duminică / Szombat & Vasárnap",
-            "rows": []
           }
         ]
       },
@@ -27014,7 +26993,7 @@
               {
                 "h": "06",
                 "m": [
-                  "24",
+                  "25",
                   "51"
                 ]
               },
@@ -27227,7 +27206,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -27236,7 +27215,7 @@
               {
                 "h": "06",
                 "m": [
-                  "24"
+                  "25"
                 ]
               }
             ]
@@ -27794,7 +27773,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -28148,7 +28127,7 @@
               {
                 "h": "06",
                 "m": [
-                  "26",
+                  "27",
                   "53"
                 ]
               },
@@ -28361,7 +28340,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -28370,7 +28349,7 @@
               {
                 "h": "06",
                 "m": [
-                  "26"
+                  "27"
                 ]
               }
             ]
@@ -28928,7 +28907,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -29282,7 +29261,7 @@
               {
                 "h": "06",
                 "m": [
-                  "27",
+                  "28",
                   "54"
                 ]
               },
@@ -29495,7 +29474,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -29504,7 +29483,7 @@
               {
                 "h": "06",
                 "m": [
-                  "27"
+                  "28"
                 ]
               }
             ]
@@ -31444,7 +31423,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -34671,7 +34650,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -34680,7 +34659,7 @@
               {
                 "h": "06",
                 "m": [
-                  "39"
+                  "38"
                 ]
               }
             ]
@@ -35359,7 +35338,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -36042,7 +36021,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -36051,7 +36030,7 @@
               {
                 "h": "06",
                 "m": [
-                  "42"
+                  "41"
                 ]
               }
             ]
@@ -40059,7 +40038,7 @@
               {
                 "h": "06",
                 "m": [
-                  "30",
+                  "31",
                   "58"
                 ]
               },
@@ -40267,7 +40246,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -40276,7 +40255,7 @@
               {
                 "h": "06",
                 "m": [
-                  "30"
+                  "31"
                 ]
               }
             ]
@@ -40512,7 +40491,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -41983,7 +41962,7 @@
               {
                 "h": "06",
                 "m": [
-                  "31",
+                  "32",
                   "59"
                 ]
               },
@@ -42191,7 +42170,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -42200,7 +42179,7 @@
               {
                 "h": "06",
                 "m": [
-                  "31"
+                  "32"
                 ]
               }
             ]
@@ -42228,7 +42207,7 @@
               {
                 "h": "06",
                 "m": [
-                  "32"
+                  "33"
                 ]
               },
               {
@@ -42436,7 +42415,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
@@ -42445,7 +42424,7 @@
               {
                 "h": "06",
                 "m": [
-                  "32"
+                  "33"
                 ]
               }
             ]
@@ -45938,7 +45917,7 @@
         ]
       },
       {
-        "num": "7B",
+        "num": "7D",
         "dest": "Câmpul Frumos / Szépmező (via Str. Țigaretei)",
         "orare": [
           {
