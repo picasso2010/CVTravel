@@ -376,5 +376,12 @@
         "hova": "Kézdi",
         "jaratszam": "Lyk Brasov - Saveni",
         "indulas": "18:30"
+    },
+    {
+        "tipus": "Busz",
+        "honnan": "Kézdi",
+        "hova": "Kovászna",
+        "jaratszam": "Codreanu",
+        "indulas": "15:30"
     }
 ]
