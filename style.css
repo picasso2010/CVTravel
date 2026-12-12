@@ -1,23 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg-base: #090d16;
-    --bg-elevated: #111827;
-    --bg-card: rgba(17, 24, 39, 0.82);
-    --bg-input: #0e1525;
-    --border-subtle: rgba(148, 163, 184, 0.16);
-    --border-accent: rgba(34, 211, 238, 0.55);
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --accent-cyan: #22d3ee;
-    --accent-cyan-deep: #0891b2;
-    --accent-amber: #fb923c;
+    --bg-base: #03060c;
+    --bg-elevated: #070d19;
+    --bg-card: rgba(7, 13, 25, 0.88);
+    --bg-input: #060b14;
+    --border-subtle: rgba(251, 146, 60, 0.22);
+    --border-accent: rgba(251, 146, 60, 0.72);
+    --text-main: #ffedd5;
+    --text-muted: #d99b66;
+    --accent-orange: #fb923c;
+    --accent-orange-deep: #ea580c;
+    --accent-orange-bright: #fdba74;
+    --ink-dark: #06080d;
 }
 
 html, body, [data-testid="stAppViewContainer"] {
     background:
-        radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.11), transparent 36%),
-        radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 12% 8%, rgba(251, 146, 60, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(234, 88, 12, 0.08), transparent 40%),
         var(--bg-base) !important;
     color: var(--text-main) !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
@@ -35,7 +36,7 @@ html, body, [data-testid="stAppViewContainer"] {
 
 /* Oldalsáv */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0d1322 0%, #090d16 100%) !important;
+    background: linear-gradient(180deg, #060b16 0%, #03060c 100%) !important;
     border-right: 1px solid var(--border-subtle) !important;
 }
 
@@ -44,7 +45,7 @@ h1, h2, h3, h4, p, label, span {
 }
 
 h1, h2, h3, h4, p, label {
-    color: var(--text-main) !important;
+    color: var(--accent-orange) !important;
 }
 
 /* Streamlit Material ikonok védelme */
@@ -57,7 +58,7 @@ h1, h2, h3, h4, p, label {
 h1 {
     font-weight: 800 !important;
     letter-spacing: -0.03em !important;
-    background: linear-gradient(90deg, #f8fafc 0%, #22d3ee 65%, #67e8f9 100%);
+    background: linear-gradient(90deg, #ffedd5 0%, #fb923c 55%, #f97316 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 0.15rem !important;
@@ -71,9 +72,9 @@ h1 {
 
 code {
     font-family: 'JetBrains Mono', monospace !important;
-    background-color: rgba(34, 211, 238, 0.12) !important;
-    color: #67e8f9 !important;
-    border: 1px solid rgba(34, 211, 238, 0.28);
+    background-color: rgba(251, 146, 60, 0.14) !important;
+    color: var(--accent-orange-bright) !important;
+    border: 1px solid rgba(251, 146, 60, 0.35);
     border-radius: 7px;
     padding: 2px 7px !important;
     font-size: 0.9em !important;
@@ -82,7 +83,7 @@ code {
 hr {
     border: none !important;
     height: 1px !important;
-    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.35), rgba(148, 163, 184, 0.15), transparent) !important;
+    background: linear-gradient(90deg, transparent, rgba(251, 146, 60, 0.45), rgba(234, 88, 12, 0.2), transparent) !important;
     margin: 22px 0 !important;
 }
 
@@ -90,16 +91,16 @@ hr {
 .stButton > button,
 div[data-testid="stLinkButton"] > a,
 div[data-testid="stDownloadButton"] > button {
-    background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%) !important;
-    color: #041019 !important;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+    color: var(--ink-dark) !important;
     font-weight: 700 !important;
     font-size: 0.98rem !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
-    border: 1px solid rgba(103, 232, 249, 0.65) !important;
+    border: 1px solid rgba(253, 186, 116, 0.65) !important;
     border-radius: 12px !important;
     width: 100% !important;
     padding: 12px 20px !important;
-    box-shadow: 0 8px 24px -8px rgba(34, 211, 238, 0.45);
+    box-shadow: 0 8px 24px -8px rgba(249, 115, 22, 0.48);
     transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
 }
 
@@ -108,7 +109,7 @@ div[data-testid="stLinkButton"] > a:hover,
 div[data-testid="stDownloadButton"] > button:hover {
     transform: translateY(-1px);
     filter: brightness(1.08);
-    box-shadow: 0 12px 28px -8px rgba(34, 211, 238, 0.65);
+    box-shadow: 0 12px 28px -8px rgba(251, 146, 60, 0.68);
 }
 
 .stButton > button:active,
@@ -123,19 +124,19 @@ div[data-baseweb="input"] > div {
     background-color: var(--bg-input) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: 12px !important;
-    color: var(--text-main) !important;
+    color: var(--accent-orange) !important;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 div[data-baseweb="select"] > div:hover,
 div[data-baseweb="input"] > div:hover {
-    border-color: rgba(34, 211, 238, 0.45) !important;
+    border-color: rgba(251, 146, 60, 0.55) !important;
 }
 
 div[data-baseweb="select"] > div:focus-within,
 div[data-baseweb="input"] > div:focus-within {
-    border-color: var(--accent-cyan) !important;
-    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16) !important;
+    border-color: var(--accent-orange) !important;
+    box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.18) !important;
 }
 
 /* Oldalsáv navigáció (radio) gombosítása */
@@ -144,7 +145,7 @@ div[data-baseweb="input"] > div:focus-within {
 }
 
 [data-testid="stSidebar"] div[role="radiogroup"] > label {
-    background-color: rgba(17, 24, 39, 0.72) !important;
+    background-color: rgba(7, 13, 25, 0.85) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: 12px !important;
     padding: 11px 14px !important;
@@ -157,16 +158,16 @@ div[data-baseweb="input"] > div:focus-within {
 }
 
 [data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
-    border-color: rgba(34, 211, 238, 0.55) !important;
-    background-color: rgba(34, 211, 238, 0.08) !important;
+    border-color: rgba(251, 146, 60, 0.65) !important;
+    background-color: rgba(251, 146, 60, 0.1) !important;
     transform: translateX(2px);
 }
 
 [data-testid="stSidebar"] div[role="radiogroup"] > label[data-checked="true"],
 [data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(135deg, rgba(34, 211, 238, 0.20) 0%, rgba(2, 132, 199, 0.22) 100%) !important;
-    border-color: var(--accent-cyan) !important;
-    box-shadow: inset 3px 0 0 var(--accent-cyan);
+    background: linear-gradient(135deg, rgba(251, 146, 60, 0.22) 0%, rgba(234, 88, 12, 0.22) 100%) !important;
+    border-color: var(--accent-orange) !important;
+    box-shadow: inset 3px 0 0 var(--accent-orange);
 }
 
 /* Kör alakú logó az oldalsávban */
@@ -174,8 +175,8 @@ div[data-baseweb="input"] > div:focus-within {
     border-radius: 50% !important;
     aspect-ratio: 1 / 1 !important;
     object-fit: cover !important;
-    border: 2px solid var(--accent-cyan) !important;
-    box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
+    border: 2px solid var(--accent-orange) !important;
+    box-shadow: 0 0 24px rgba(251, 146, 60, 0.28);
 }
 
 /* Táblázatok */
@@ -189,9 +190,9 @@ div[data-baseweb="input"] > div:focus-within {
 /* APK letöltő kártya */
 .apk-box {
     position: relative;
-    background: linear-gradient(135deg, rgba(34, 211, 238, 0.10) 0%, rgba(17, 24, 39, 0.90) 65%);
-    border: 1px solid rgba(34, 211, 238, 0.35);
-    border-left: 5px solid var(--accent-cyan);
+    background: linear-gradient(135deg, rgba(251, 146, 60, 0.12) 0%, rgba(7, 13, 25, 0.94) 65%);
+    border: 1px solid rgba(251, 146, 60, 0.38);
+    border-left: 5px solid var(--accent-orange);
     border-radius: 16px;
     padding: 18px 22px;
     margin: 14px 0 18px 0;
@@ -201,14 +202,14 @@ div[data-baseweb="input"] > div:focus-within {
 .apk-title {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #67e8f9 !important;
+    color: var(--accent-orange-bright) !important;
     margin-bottom: 6px;
     letter-spacing: -0.01em;
 }
 
 .apk-desc {
     font-size: 0.96rem;
-    color: #cbd5e1 !important;
+    color: var(--text-main) !important;
     margin-bottom: 0;
     line-height: 1.5;
 }
@@ -227,7 +228,7 @@ div[data-baseweb="input"] > div:focus-within {
 .taxi-card:hover {
     transform: translateY(-2px);
     border-color: var(--border-accent);
-    box-shadow: 0 12px 26px -12px rgba(34, 211, 238, 0.28);
+    box-shadow: 0 12px 26px -12px rgba(251, 146, 60, 0.3);
 }
 
 .taxi-header {
@@ -241,7 +242,7 @@ div[data-baseweb="input"] > div:focus-within {
 .taxi-name {
     font-size: 1.12rem;
     font-weight: 700;
-    color: #f8fafc !important;
+    color: var(--accent-orange) !important;
     letter-spacing: -0.01em;
 }
 
@@ -251,9 +252,9 @@ div[data-baseweb="input"] > div:focus-within {
     font-weight: 600;
     padding: 5px 12px;
     border-radius: 999px;
-    background-color: rgba(34, 211, 238, 0.12);
-    color: #67e8f9 !important;
-    border: 1px solid rgba(34, 211, 238, 0.4);
+    background-color: rgba(251, 146, 60, 0.14);
+    color: var(--accent-orange-bright) !important;
+    border: 1px solid rgba(251, 146, 60, 0.45);
 }
 
 .taxi-phones {
@@ -267,9 +268,9 @@ div[data-baseweb="input"] > div:focus-within {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background-color: rgba(9, 13, 22, 0.85);
-    border: 1px solid rgba(34, 211, 238, 0.45);
-    color: #e0f2fe !important;
+    background-color: rgba(3, 6, 12, 0.92);
+    border: 1px solid rgba(251, 146, 60, 0.5);
+    color: var(--accent-orange) !important;
     text-decoration: none !important;
     font-weight: 600;
     font-size: 0.92rem;
@@ -279,22 +280,22 @@ div[data-baseweb="input"] > div:focus-within {
 }
 
 .taxi-phone-btn:hover {
-    background-color: var(--accent-cyan);
-    border-color: var(--accent-cyan);
-    color: #041019 !important;
+    background-color: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: var(--ink-dark) !important;
     transform: translateY(-1px);
 }
 
 /* Narancssárga figyelmeztető jelmagyarázat */
 .orange-legend {
-    background-color: rgba(251, 146, 60, 0.12);
-    border: 1px solid rgba(251, 146, 60, 0.45);
-    border-left: 5px solid var(--accent-amber);
+    background-color: rgba(251, 146, 60, 0.14);
+    border: 1px solid rgba(251, 146, 60, 0.5);
+    border-left: 5px solid var(--accent-orange);
     border-radius: 12px;
     padding: 12px 16px;
     margin-top: 12px;
     font-size: 0.94rem;
-    color: #fed7aa !important;
+    color: var(--accent-orange-bright) !important;
 }
 
 /* Diszkrét frissítési dátum */

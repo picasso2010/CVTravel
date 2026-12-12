@@ -60,8 +60,8 @@ def formaz_narancs_soros_tabla(df: pd.DataFrame, narancs_indexek: list[int]):
     def szinez_narancs(row):
         if row.name in narancs_indexek:
             return [
-                "background-color: rgba(251, 146, 60, 0.22); color: #fed7aa; font-weight: 600;"
+                "background-color: rgba(249, 115, 22, 0.34); color: #fff7ed; font-weight: 700;"
             ] * len(row)
-        return [""] * len(row)
+        return ["background-color: #050a14; color: #fb923c;"] * len(row)
 
     return df.style.apply(szinez_narancs, axis=1)
