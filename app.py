@@ -734,12 +734,15 @@ elif valasztott_oldal == "taxi":
     if not szurt_taxik:
         st.info(t["taxi_nincs_talalat"])
     else:
-        for item in szurt_taxik:
-            megjelenit_taxi_kartya(
-                nev=item["nev"],
-                varos=t[item["varos_kulcs"]],
-                telefonok=item["telefonok"]
-            )
+        for idx, item in enumerate(szurt_taxik):
+            if idx % 2 == 0:
+                taxi_cols = st.columns(2)
+            with taxi_cols[idx % 2]:
+                megjelenit_taxi_kartya(
+                    nev=item["nev"],
+                    varos=t[item["varos_kulcs"]],
+                    telefonok=item["telefonok"]
+                )
 
 # --- OLDALSÁV LÁBLÉC ---
 st.sidebar.markdown("---")
