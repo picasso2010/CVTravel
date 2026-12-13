@@ -50,6 +50,9 @@ MENETREND_DATUMOK = {
     "szentgyorgy": "2026-11-24",
 }
 
+if "frissitett_datumok" not in st.session_state:
+    st.session_state["frissitett_datumok"] = {}
+
 szotar = {
     "Magyar": {
         "cim": "Tömegközlekedés",
@@ -331,7 +334,9 @@ def nem_kozlekedik_hetvegen_es_unnepnapokon(honnan: str, hova: str, jaratszam: s
 
 
 def kiir_frissitesi_datum(menetrend_kulcs: str):
-    datum = MENETREND_DATUMOK.get(menetrend_kulcs, "")
+    datum = st.session_state.get("frissitett_datumok", {}).get(menetrend_kulcs) or MENETREND_DATUMOK.get(
+        menetrend_kulcs, ""
+    )
     megjelenit_frissitesi_datum(datum, t["frissitve"])
 
 
@@ -731,8 +736,10 @@ elif valasztott_oldal == "szentgyorgy":
                         encoding="utf-8",
                         errors="replace",
                     )
-                ido_most = most_helyi_ido().strftime("%H:%M:%S")
+                most = most_helyi_ido()
+                ido_most = most.strftime("%H:%M:%S")
                 if eredmeny.returncode == 0 and os.path.exists(JSON_FILENAME):
+                    st.session_state["frissitett_datumok"]["szentgyorgy"] = most.strftime("%Y-%m-%d %H:%M")
                     st.session_state["multitrans_statusz"] = {
                         "ok": True,
                         "uzenet": f"{t['frissites_sikeres']} ({ido_most})",
