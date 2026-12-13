@@ -27,6 +27,10 @@ def most_helyi_ido() -> datetime:
     return datetime.now(HELYI_IDOZONA)
 
 
+def multitrans_frissites_lathato_e() -> bool:
+    return os.environ.get("HIDE_MULTITRANS_REFRESH", "0").strip().lower() not in ("1", "true", "yes")
+
+
 def mobil_latogato_e() -> bool:
     try:
         ua = (st.context.headers or {}).get("User-Agent", "").lower()
@@ -700,7 +704,11 @@ elif valasztott_oldal == "szentgyorgy":
 
     megjelenit_apk_kartya(t["apk_cim"], t["apk_leiras"])
 
-    _, gomb_col1, gomb_col2, _ = st.columns([0.15, 0.35, 0.35, 0.15])
+    frissites_lathato = multitrans_frissites_lathato_e()
+    if frissites_lathato:
+        _, gomb_col1, gomb_col2, _ = st.columns([0.15, 0.35, 0.35, 0.15])
+    else:
+        _, gomb_col1, _ = st.columns([0.25, 0.5, 0.25])
 
     with gomb_col1:
         if os.path.exists(APK_FILENAME):
@@ -716,42 +724,43 @@ elif valasztott_oldal == "szentgyorgy":
         else:
             st.link_button(t["apk_gomb"], APK_URL, use_container_width=True)
 
-    with gomb_col2:
-        extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
-        if st.button(t["frissites_multitrans_gomb"], key="btn_frissites_multitrans", use_container_width=True):
-            if not os.path.exists(extrage_utvonal):
-                st.session_state["multitrans_statusz"] = {
-                    "ok": False,
-                    "uzenet": f"{t['frissites_hiba']} (`extrage.py` nem található)",
-                    "reszlet": "",
-                }
-                st.rerun()
-            else:
-                with st.spinner(t["frissites_folyamatban"]):
-                    eredmeny = subprocess.run(
-                        [sys.executable, extrage_utvonal],
-                        cwd=os.path.dirname(os.path.abspath(__file__)),
-                        capture_output=True,
-                        text=True,
-                        encoding="utf-8",
-                        errors="replace",
-                    )
-                most = most_helyi_ido()
-                ido_most = most.strftime("%H:%M:%S")
-                if eredmeny.returncode == 0 and os.path.exists(JSON_FILENAME):
-                    st.session_state["frissitett_datumok"]["szentgyorgy"] = most.strftime("%Y-%m-%d %H:%M")
-                    st.session_state["multitrans_statusz"] = {
-                        "ok": True,
-                        "uzenet": f"{t['frissites_sikeres']} ({ido_most})",
-                        "reszlet": "",
-                    }
-                else:
+    if frissites_lathato:
+        with gomb_col2:
+            extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
+            if st.button(t["frissites_multitrans_gomb"], key="btn_frissites_multitrans", use_container_width=True):
+                if not os.path.exists(extrage_utvonal):
                     st.session_state["multitrans_statusz"] = {
                         "ok": False,
-                        "uzenet": f"{t['frissites_hiba']} ({ido_most})",
-                        "reszlet": (eredmeny.stderr or "").strip(),
+                        "uzenet": f"{t['frissites_hiba']} (`extrage.py` nem található)",
+                        "reszlet": "",
                     }
-                st.rerun()
+                    st.rerun()
+                else:
+                    with st.spinner(t["frissites_folyamatban"]):
+                        eredmeny = subprocess.run(
+                            [sys.executable, extrage_utvonal],
+                            cwd=os.path.dirname(os.path.abspath(__file__)),
+                            capture_output=True,
+                            text=True,
+                            encoding="utf-8",
+                            errors="replace",
+                        )
+                    most = most_helyi_ido()
+                    ido_most = most.strftime("%H:%M:%S")
+                    if eredmeny.returncode == 0 and os.path.exists(JSON_FILENAME):
+                        st.session_state["frissitett_datumok"]["szentgyorgy"] = most.strftime("%Y-%m-%d %H:%M")
+                        st.session_state["multitrans_statusz"] = {
+                            "ok": True,
+                            "uzenet": f"{t['frissites_sikeres']} ({ido_most})",
+                            "reszlet": "",
+                        }
+                    else:
+                        st.session_state["multitrans_statusz"] = {
+                            "ok": False,
+                            "uzenet": f"{t['frissites_hiba']} ({ido_most})",
+                            "reszlet": (eredmeny.stderr or "").strip(),
+                        }
+                    st.rerun()
 
     st.markdown("<br>", unsafe_allow_html=True)
 
