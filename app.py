@@ -6,6 +6,7 @@ import urllib.request
 from datetime import datetime
 from dataclasses import dataclass
 from typing import List
+from zoneinfo import ZoneInfo
 import streamlit as st
 import pandas as pd
 
@@ -19,6 +20,13 @@ from megjelenes import (
     megjelenit_taxi_kartya,
 )
 
+HELYI_IDOZONA = ZoneInfo("Europe/Bucharest")
+
+
+def most_helyi_ido() -> datetime:
+    return datetime.now(HELYI_IDOZONA)
+
+
 def mobil_latogato_e() -> bool:
     try:
         ua = (st.context.headers or {}).get("User-Agent", "").lower()
@@ -26,11 +34,12 @@ def mobil_latogato_e() -> bool:
     except Exception:
         return False
 
+
 st.set_page_config(
     page_title="Utazás",
     page_icon="✈️",
     layout="wide",
-    initial_sidebar_state="collapsed" if mobil_latogato_e() else "expanded"
+    initial_sidebar_state="collapsed" if mobil_latogato_e() else "expanded",
 )
 alkalmaz_stilus("style.css")
 
@@ -242,8 +251,9 @@ szotar = {
         "atszallas_vonal_2": "Line 2",
         "atszallas_celallomas": "Destination",
         "nincs_atszallas": "No connecting route found either.",
-    }
+    },
 }
+
 
 def fordit_megjegyzest(megj: str) -> str:
     if not megj:
@@ -252,10 +262,11 @@ def fordit_megjegyzest(megj: str) -> str:
         return t["csak_hetkoznap"]
     return megj
 
+
 tavolsagi_helyszinek = {
     "Magyar": {"Kovászna": "Kovászna", "Kézdivásárhely": "Kézdi", "Sepsiszentgyörgy": "Szentgyörgy"},
     "Română": {"Covasna": "Kovászna", "Târgu Secuiesc": "Kézdi", "Sfântu Gheorghe": "Szentgyörgy"},
-    "English": {"Covasna": "Kovászna", "Târgu Secuiesc": "Kézdi", "Sfântu Gheorghe": "Szentgyörgy"}
+    "English": {"Covasna": "Kovászna", "Târgu Secuiesc": "Kézdi", "Sfântu Gheorghe": "Szentgyörgy"},
 }
 
 helyi_helyszinek = ["Centru", "Voinesti", "Gara"]
@@ -275,11 +286,13 @@ helyi_helyszin_forditasok = {
         "Centru": "City center",
         "Voinesti": "Voinesti - Cardiology Hospital - Mihai Eminescu Street",
         "Gara": "Train Station",
-    }
+    },
 }
+
 
 def helyi_nev(kulcs: str, nyelv: str) -> str:
     return helyi_helyszin_forditasok.get(nyelv, helyi_helyszin_forditasok["Magyar"]).get(kulcs, kulcs)
+
 
 taxi_adatok = [
     {"varos_kulcs": "varos_kovaszna", "nev": "Tóth József", "telefonok": ["0740074870"]},
@@ -299,12 +312,14 @@ CODREANU_HETVEGI_IDOPONTOK = {
     ("Szentgyörgy", "Kovászna"): {"08:45", "12:45", "18:00"},
 }
 
+
 def normalizal_ido(ido_str: str) -> str:
     try:
         reszek = ido_str.strip().split(":")
         return f"{int(reszek[0]):02d}:{int(reszek[1]):02d}"
     except Exception:
         return ido_str.strip()
+
 
 def nem_kozlekedik_hetvegen_es_unnepnapokon(honnan: str, hova: str, jaratszam: str, indulas: str) -> bool:
     if jaratszam.strip().lower() != "codreanu":
@@ -314,9 +329,11 @@ def nem_kozlekedik_hetvegen_es_unnepnapokon(honnan: str, hova: str, jaratszam: s
         return False
     return normalizal_ido(indulas) not in engedelyezett
 
+
 def kiir_frissitesi_datum(menetrend_kulcs: str):
     datum = MENETREND_DATUMOK.get(menetrend_kulcs, "")
     megjelenit_frissitesi_datum(datum, t["frissitve"])
+
 
 # --- OLDALSÁV (SIDEBAR) ---
 if os.path.exists("Logo.jpeg"):
@@ -342,11 +359,12 @@ valasztott_oldal = st.sidebar.radio(
     "Menü",
     options=list(menu_opciok.keys()),
     format_func=lambda k: menu_opciok[k],
-    label_visibility="collapsed"
+    label_visibility="collapsed",
 )
 
 aktualis_tavolsagi_varosok = tavolsagi_helyszinek[valasztott_nyelv]
 megjelenitendo_tavolsagi = list(aktualis_tavolsagi_varosok.keys())
+
 
 @dataclass
 class Jarat:
@@ -360,6 +378,7 @@ class Jarat:
     @classmethod
     def from_dict(cls, data):
         return cls(**data)
+
 
 class UtazasiRendszer:
     FAJL_NEV = "jaratok.json"
@@ -383,22 +402,22 @@ class UtazasiRendszer:
                 ("6:00", ""), ("6:50", ""), ("7:20", ""), ("7:50", ""), ("9:00", ""),
                 ("10:10", ""), ("10:40", ""), ("11:15", ""), ("11:35", ""), ("12:30", "Csak hétköznap"),
                 ("13:25", ""), ("14:00", ""), ("14:45", "Csak hétköznap"), ("15:30", ""),
-                ("16:10", ""), ("17:30", ""), ("18:40", ""), ("20:40", "")
+                ("16:10", ""), ("17:30", ""), ("18:40", ""), ("20:40", ""),
             ]),
             ("Centru", "Gara", [
                 ("6:30", ""), ("8:30", ""), ("11:55", ""), ("15:10", ""),
-                ("17:15", ""), ("18:20", ""), ("20:10", "")
+                ("17:15", ""), ("18:20", ""), ("20:10", ""),
             ]),
             ("Voinesti", "Centru", [
                 ("6:15", ""), ("7:35", ""), ("8:10", ""), ("9:15", ""), ("10:20", ""),
                 ("10:55", ""), ("11:25", ""), ("11:45", ""), ("12:40", "Csak hétköznap"),
                 ("13:40", ""), ("14:20", ""), ("15:00", "Csak hétköznap"), ("15:45", ""),
-                ("16:20", ""), ("17:45", ""), ("18:50", ""), ("20:50", "")
+                ("16:20", ""), ("17:45", ""), ("18:50", ""), ("20:50", ""),
             ]),
             ("Gara", "Centru", [
                 ("6:45", ""), ("8:50", ""), ("12:10", ""), ("15:25", ""),
-                ("16:00", "Csak hétköznap"), ("17:25", ""), ("18:35", ""), ("20:25", "")
-            ])
+                ("16:00", "Csak hétköznap"), ("17:25", ""), ("18:35", ""), ("20:25", ""),
+            ]),
         ]
 
         for honnan, hova, lista in helyi_adatok:
@@ -409,13 +428,15 @@ class UtazasiRendszer:
                     hova=hova,
                     jaratszam=f"Helyi-{idx:02d}",
                     indulas=ido,
-                    megjegyzes=megj
+                    megjegyzes=megj,
                 ))
+
 
 JSON_URL = "https://raw.githubusercontent.com/picasso2010/CVTravel/main/multitrans_tiszta.json"
 JSON_FILENAME = "multitrans_tiszta.json"
 APK_URL = "https://raw.githubusercontent.com/picasso2010/CVTravel/main/cvtravel.apk"
 APK_FILENAME = "cvtravel.apk"
+
 
 def json_ellenorzes_es_letoltes():
     if not os.path.exists(JSON_FILENAME):
@@ -424,7 +445,9 @@ def json_ellenorzes_es_letoltes():
         except Exception:
             pass
 
+
 json_ellenorzes_es_letoltes()
+
 
 def adatok_betoltese_multitrans():
     try:
@@ -433,25 +456,30 @@ def adatok_betoltese_multitrans():
     except Exception:
         return []
 
+
 st.title(t["cim"])
 st.caption(t["alcim"])
 st.markdown("---")
 
 rendszer = UtazasiRendszer()
 
+
 def ido_perc(ido_str: str) -> int:
     reszek = normalizal_ido(ido_str).split(":")
     return int(reszek[0]) * 60 + int(reszek[1])
 
+
 def aktualis_perc_most() -> int:
-    most = datetime.now()
+    most = most_helyi_ido()
     return most.hour * 60 + most.minute
+
 
 def mar_elment_e(indulas_str: str, aktualis_perc: int) -> bool:
     try:
         return ido_perc(indulas_str) < aktualis_perc
     except Exception:
         return False
+
 
 # --- 1. NÉZET: HELYI JÁRATOK (Kovászna) ---
 if valasztott_oldal == "helyi":
@@ -462,7 +490,7 @@ if valasztott_oldal == "helyi":
             t["honnan"],
             helyi_helyszinek,
             format_func=lambda k: helyi_nev(k, valasztott_nyelv),
-            key="helyi_honnan"
+            key="helyi_honnan",
         )
     with col2:
         helyi_hova = st.selectbox(
@@ -470,7 +498,7 @@ if valasztott_oldal == "helyi":
             helyi_helyszinek,
             format_func=lambda k: helyi_nev(k, valasztott_nyelv),
             key="helyi_hova",
-            index=1
+            index=1,
         )
 
     st.markdown("<br>", unsafe_allow_html=True)
@@ -480,7 +508,10 @@ if valasztott_oldal == "helyi":
             st.warning(t["hiba_ugyanaz"])
         else:
             most_perc = aktualis_perc_most()
-            talalatok = [j for j in rendszer.jaratok if j.tipus == "Helyi Busz" and j.honnan == helyi_honnan and j.hova == helyi_hova]
+            talalatok = [
+                j for j in rendszer.jaratok
+                if j.tipus == "Helyi Busz" and j.honnan == helyi_honnan and j.hova == helyi_hova
+            ]
             honnan_megjelenitett = helyi_nev(helyi_honnan, valasztott_nyelv)
             hova_megjelenitett = helyi_nev(helyi_hova, valasztott_nyelv)
             st.markdown(f"### {t['talalat']}: `{honnan_megjelenitett}` ➔ `{hova_megjelenitett}`")
@@ -495,7 +526,7 @@ if valasztott_oldal == "helyi":
                         szurke_indexek.append(idx)
                     df_data.append({
                         t["indulas_szoveg"]: normalizal_ido(b.indulas),
-                        t["megjegyzes"]: t["mar_elment"] if elment else fordit_megjegyzest(b.megjegyzes)
+                        t["megjegyzes"]: t["mar_elment"] if elment else fordit_megjegyzest(b.megjegyzes),
                     })
                 styled_df_helyi = formaz_menetrend_tabla(pd.DataFrame(df_data), szurke_indexek=szurke_indexek)
                 st.dataframe(styled_df_helyi, use_container_width=True, hide_index=True)
@@ -507,7 +538,10 @@ if valasztott_oldal == "helyi":
                 for j1 in elso_lab:
                     kozos_megallo = j1.hova
                     if kozos_megallo != helyi_hova:
-                        masodik_lab = [j for j in rendszer.jaratok if j.tipus == "Helyi Busz" and j.honnan == kozos_megallo and j.hova == helyi_hova]
+                        masodik_lab = [
+                            j for j in rendszer.jaratok
+                            if j.tipus == "Helyi Busz" and j.honnan == kozos_megallo and j.hova == helyi_hova
+                        ]
                         for j2 in masodik_lab:
                             if ido_perc(j2.indulas) >= ido_perc(j1.indulas) + 5:
                                 elment = mar_elment_e(j1.indulas, most_perc)
@@ -516,7 +550,10 @@ if valasztott_oldal == "helyi":
                                     szurke_atszallas_indexek.append(sor_idx)
                                     megj_szoveg = t["mar_elment"]
                                 else:
-                                    megj_lista = [m for m in [fordit_megjegyzest(j1.megjegyzes), fordit_megjegyzest(j2.megjegyzes)] if m != "-"]
+                                    megj_lista = [
+                                        m for m in [fordit_megjegyzest(j1.megjegyzes), fordit_megjegyzest(j2.megjegyzes)]
+                                        if m != "-"
+                                    ]
                                     megj_szoveg = " / ".join(megj_lista) if megj_lista else "-"
                                 atszallasok.append({
                                     "1. Indulás": normalizal_ido(j1.indulas),
@@ -524,13 +561,15 @@ if valasztott_oldal == "helyi":
                                     "Átszállás": helyi_nev(kozos_megallo, valasztott_nyelv),
                                     "2. Indulás": normalizal_ido(j2.indulas),
                                     "2. Járat": j2.jaratszam,
-                                    t["megjegyzes"]: megj_szoveg
+                                    t["megjegyzes"]: megj_szoveg,
                                 })
 
                 if atszallasok:
                     st.info(t["nincs_jarat"])
                     st.markdown(f"#### {t['atszallas']}")
-                    styled_atszallas = formaz_menetrend_tabla(pd.DataFrame(atszallasok), szurke_indexek=szurke_atszallas_indexek)
+                    styled_atszallas = formaz_menetrend_tabla(
+                        pd.DataFrame(atszallasok), szurke_indexek=szurke_atszallas_indexek
+                    )
                     st.dataframe(styled_atszallas, use_container_width=True, hide_index=True)
                     kiir_frissitesi_datum("helyi")
                 else:
@@ -544,7 +583,12 @@ elif valasztott_oldal == "tavolsagi":
     with col3:
         valasztott_honnan_nev = st.selectbox(t["honnan"], megjelenitendo_tavolsagi, key="tav_honnan")
     with col4:
-        valasztott_hova_nev = st.selectbox(t["hova"], megjelenitendo_tavolsagi, key="tav_hova", index=1 if len(megjelenitendo_tavolsagi) > 1 else 0)
+        valasztott_hova_nev = st.selectbox(
+            t["hova"],
+            megjelenitendo_tavolsagi,
+            key="tav_hova",
+            index=1 if len(megjelenitendo_tavolsagi) > 1 else 0,
+        )
 
     tav_honnan = aktualis_tavolsagi_varosok[valasztott_honnan_nev]
     tav_hova = aktualis_tavolsagi_varosok[valasztott_hova_nev]
@@ -556,7 +600,10 @@ elif valasztott_oldal == "tavolsagi":
             st.warning(t["hiba_ugyanaz"])
         else:
             most_perc = aktualis_perc_most()
-            talalatok = [j for j in rendszer.jaratok if j.tipus in ["Busz", "Vonat"] and j.honnan == tav_honnan and j.hova == tav_hova]
+            talalatok = [
+                j for j in rendszer.jaratok
+                if j.tipus in ["Busz", "Vonat"] and j.honnan == tav_honnan and j.hova == tav_hova
+            ]
             st.markdown(f"### {t['talalat']}: `{valasztott_honnan_nev}` ➔ `{valasztott_hova_nev}`")
 
             buszok = [j for j in talalatok if j.tipus == "Busz"]
@@ -592,14 +639,14 @@ elif valasztott_oldal == "tavolsagi":
                         sorok_b.append({
                             "Járat": b.jaratszam,
                             t["indulas_szoveg"]: normalizal_ido(b.indulas),
-                            t["megjegyzes"]: megj_ertek
+                            t["megjegyzes"]: megj_ertek,
                         })
 
                     df_b = pd.DataFrame(sorok_b)
                     styled_df_b = formaz_menetrend_tabla(
                         df_b,
                         szurke_indexek=szurke_busz_indexek,
-                        narancs_indexek=narancs_indexek
+                        narancs_indexek=narancs_indexek,
                     )
                     st.dataframe(styled_df_b, use_container_width=True, hide_index=True)
 
@@ -619,7 +666,7 @@ elif valasztott_oldal == "tavolsagi":
                         sorok_v.append({
                             "Járat": v.jaratszam,
                             t["indulas_szoveg"]: normalizal_ido(v.indulas),
-                            t["megjegyzes"]: t["mar_elment"] if elment else fordit_megjegyzest(v.megjegyzes)
+                            t["megjegyzes"]: t["mar_elment"] if elment else fordit_megjegyzest(v.megjegyzes),
                         })
                     df_v = pd.DataFrame(sorok_v)
                     styled_df_v = formaz_menetrend_tabla(df_v, szurke_indexek=szurke_vonat_indexek)
@@ -650,7 +697,7 @@ elif valasztott_oldal == "szentgyorgy":
                     file_name=APK_FILENAME,
                     mime="application/vnd.android.package-archive",
                     key="btn_download_apk_local",
-                    use_container_width=True
+                    use_container_width=True,
                 )
         else:
             st.link_button(t["apk_gomb"], APK_URL, use_container_width=True)
@@ -692,22 +739,38 @@ elif valasztott_oldal == "szentgyorgy":
         szuro_from = st.text_input(
             t["szuro_honnan"],
             key=f"szuro_from_input_{valasztott_nyelv}",
-            placeholder=t["szuro_from_placeholder"]
+            placeholder=t["szuro_from_placeholder"],
         )
-        szurt_allomasok = [stn for stn in all_stations if szuro_from.strip().lower() in stn.lower()] if szuro_from.strip() else all_stations
-
-        szentgyorgy_honnan = st.selectbox("Válaszd ki a megállót", szurt_allomasok if szurt_allomasok else all_stations, key="select_honnan_st", label_visibility="collapsed")
+        szurt_allomasok = (
+            [stn for stn in all_stations if szuro_from.strip().lower() in stn.lower()]
+            if szuro_from.strip()
+            else all_stations
+        )
+        szentgyorgy_honnan = st.selectbox(
+            "Válaszd ki a megállót",
+            szurt_allomasok if szurt_allomasok else all_stations,
+            key="select_honnan_st",
+            label_visibility="collapsed",
+        )
 
     with col6:
         st.markdown(f"**{t['hova']}**")
         szuro_to = st.text_input(
             t["szuro_hova"],
             key=f"szuro_to_input_{valasztott_nyelv}",
-            placeholder=t["szuro_to_placeholder"]
+            placeholder=t["szuro_to_placeholder"],
         )
-        szurt_celok = [dst for dst in all_destinations if szuro_to.strip().lower() in dst.lower()] if szuro_to.strip() else all_destinations
-
-        szentgyorgy_hova = st.selectbox("Válaszd ki a célállomást", szurt_celok if szurt_celok else all_destinations, key="select_hova_st", label_visibility="collapsed")
+        szurt_celok = (
+            [dst for dst in all_destinations if szuro_to.strip().lower() in dst.lower()]
+            if szuro_to.strip()
+            else all_destinations
+        )
+        szentgyorgy_hova = st.selectbox(
+            "Válaszd ki a célállomást",
+            szurt_celok if szurt_celok else all_destinations,
+            key="select_hova_st",
+            label_visibility="collapsed",
+        )
 
     st.markdown("<br>", unsafe_allow_html=True)
     if st.button(t["gomb"], key="gomb_szentgyorgy"):
@@ -715,8 +778,8 @@ elif valasztott_oldal == "szentgyorgy":
         if szentgyorgy_honnan == szentgyorgy_hova:
             st.warning(t["hiba_ugyanaz"])
         else:
-            now = datetime.now()
-            current_time_str = now.strftime("%H:%M")
+            now = most_helyi_ido()
+            most_perc = now.hour * 60 + now.minute
             is_weekend = now.weekday() >= 5
 
             talalatok = []
@@ -737,30 +800,35 @@ elif valasztott_oldal == "szentgyorgy":
 
                                 for row in orare.get("rows", []):
                                     ora = row.get("h")
-                                    percek = row.get("m", []) if hasattr(row, 'get') else []
+                                    percek = row.get("m", []) if hasattr(row, "get") else []
                                     for perc in percek:
                                         jarat_idopont = f"{str(ora).zfill(2)}:{str(perc).zfill(2)}"
-                                        if jarat_idopont > current_time_str:
-                                            talalatok.append({
-                                                "vonal": vonal_szam,
-                                                "cel": dest_name,
-                                                "indulas": jarat_idopont
-                                            })
+                                        elment = mar_elment_e(jarat_idopont, most_perc)
+                                        talalatok.append({
+                                            "vonal": vonal_szam,
+                                            "cel": dest_name,
+                                            "indulas": normalizal_ido(jarat_idopont),
+                                            "elment": elment,
+                                        })
 
-            talalatok = sorted(talalatok, key=lambda x: x["indulas"])
+            talalatok = sorted(talalatok, key=lambda x: ido_perc(x["indulas"]))
 
             st.markdown(f"### {t['talalat']}: `{szentgyorgy_honnan}` ➔ `{szentgyorgy_hova}`")
 
             if talalatok:
                 st.markdown(f"**{t['talalatok_szama']}:** {len(talalatok)}")
+                szurke_szentgyorgy_indexek = [idx for idx, j in enumerate(talalatok) if j["elment"]]
                 df_multi = pd.DataFrame([
                     {
-                        t['indulas_szoveg']: j['indulas'],
-                        t['vonal']: j['vonal'],
-                        t['celallomas']: j['cel']
-                    } for j in talalatok
+                        t["indulas_szoveg"]: j["indulas"],
+                        t["vonal"]: j["vonal"],
+                        t["celallomas"]: j["cel"],
+                        t["megjegyzes"]: t["mar_elment"] if j["elment"] else "-",
+                    }
+                    for j in talalatok
                 ])
-                st.dataframe(df_multi, use_container_width=True, hide_index=True)
+                styled_multi = formaz_menetrend_tabla(df_multi, szurke_indexek=szurke_szentgyorgy_indexek)
+                st.dataframe(styled_multi, use_container_width=True, hide_index=True)
                 kiir_frissitesi_datum("szentgyorgy")
             else:
                 st.info(t["nincs_ma_jarat"])
@@ -780,25 +848,42 @@ elif valasztott_oldal == "szentgyorgy":
                                                     for r1 in o1.get("rows", []):
                                                         for p1 in r1.get("m", []):
                                                             t1 = f"{str(r1.get('h')).zfill(2)}:{str(p1).zfill(2)}"
-                                                            if t1 > current_time_str:
-                                                                for o2 in l2.get("orare", []):
-                                                                    for r2 in o2.get("rows", []):
-                                                                        for p2 in r2.get("m", []):
-                                                                            t2 = f"{str(r2.get('h')).zfill(2)}:{str(p2).zfill(2)}"
-                                                                            if ido_perc(t2) >= ido_perc(t1) + 5:
-                                                                                atszallasok.append({
-                                                                                    "1. Indulás": t1,
-                                                                                    "Vonal 1": l1.get("num"),
-                                                                                    "Átszállási hely": koztes,
-                                                                                    "2. Indulás": t2,
-                                                                                    "Vonal 2": l2.get("num"),
-                                                                                    "Célállomás": l2.get("dest")
-                                                                                })
+                                                            for o2 in l2.get("orare", []):
+                                                                for r2 in o2.get("rows", []):
+                                                                    for p2 in r2.get("m", []):
+                                                                        t2 = f"{str(r2.get('h')).zfill(2)}:{str(p2).zfill(2)}"
+                                                                        if ido_perc(t2) >= ido_perc(t1) + 5:
+                                                                            elment = mar_elment_e(t1, most_perc)
+                                                                            atszallasok.append({
+                                                                                "1. Indulás": normalizal_ido(t1),
+                                                                                "Vonal 1": str(l1.get("num", "")),
+                                                                                "Átszállási hely": koztes,
+                                                                                "2. Indulás": normalizal_ido(t2),
+                                                                                "Vonal 2": str(l2.get("num", "")),
+                                                                                "Célállomás": l2.get("dest", ""),
+                                                                                "elment": elment,
+                                                                            })
 
                 if atszallasok:
-                    atszallasok = sorted(atszallasok, key=lambda x: x["1. Indulás"])
-                    unique_atszallasok = [dict(item) for item in {tuple(d.items()) for d in atszallasok}]
+                    atszallasok = sorted(atszallasok, key=lambda x: ido_perc(x["1. Indulás"]))
+                    unique_atszallasok = []
+                    latott_kulcsok = set()
+                    for item in atszallasok:
+                        kulcs = (
+                            item["1. Indulás"],
+                            item["Vonal 1"],
+                            item["Átszállási hely"],
+                            item["2. Indulás"],
+                            item["Vonal 2"],
+                            item["Célállomás"],
+                        )
+                        if kulcs not in latott_kulcsok:
+                            latott_kulcsok.add(kulcs)
+                            unique_atszallasok.append(item)
 
+                    szurke_multi_atszallas_indexek = [
+                        idx for idx, item in enumerate(unique_atszallasok) if item["elment"]
+                    ]
                     forditott_atszallasok = [
                         {
                             t["atszallas_1_indulas"]: item["1. Indulás"],
@@ -807,12 +892,17 @@ elif valasztott_oldal == "szentgyorgy":
                             t["atszallas_2_indulas"]: item["2. Indulás"],
                             t["atszallas_vonal_2"]: item["Vonal 2"],
                             t["atszallas_celallomas"]: item["Célállomás"],
+                            t["megjegyzes"]: t["mar_elment"] if item["elment"] else "-",
                         }
                         for item in unique_atszallasok
                     ]
 
                     st.markdown(f"#### {t['atszallas']}")
-                    st.dataframe(pd.DataFrame(forditott_atszallasok), use_container_width=True, hide_index=True)
+                    styled_multi_atszallas = formaz_menetrend_tabla(
+                        pd.DataFrame(forditott_atszallasok),
+                        szurke_indexek=szurke_multi_atszallas_indexek,
+                    )
+                    st.dataframe(styled_multi_atszallas, use_container_width=True, hide_index=True)
                     kiir_frissitesi_datum("szentgyorgy")
                 else:
                     st.warning(t["nincs_atszallas"])
@@ -835,14 +925,14 @@ elif valasztott_oldal == "taxi":
             t["taxi_varos_szuro"],
             options=list(varos_opciok.keys()),
             format_func=lambda k: varos_opciok[k],
-            key="taxi_varos_select"
+            key="taxi_varos_select",
         )
 
     with col_t2:
         taxi_keresoszo = st.text_input(
             t["taxi_kereses"],
             placeholder=t["taxi_kereses_placeholder"],
-            key="taxi_search_input"
+            key="taxi_search_input",
         ).strip().lower()
 
     st.markdown("<br>", unsafe_allow_html=True)
@@ -868,7 +958,7 @@ elif valasztott_oldal == "taxi":
                 megjelenit_taxi_kartya(
                     nev=item["nev"],
                     varos=t[item["varos_kulcs"]],
-                    telefonok=item["telefonok"]
+                    telefonok=item["telefonok"],
                 )
 
 # --- OLDALSÁV LÁBLÉC ---
