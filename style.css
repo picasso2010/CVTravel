@@ -350,3 +350,15 @@ div[data-baseweb="input"] > div:focus-within {
 .stAppDeployButton {
     display: none !important;
 }
+
+/* Felső Streamlit fejléc sáv elrejtése és a tartalom feljebb húzása */
+header[data-testid="stHeader"] {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+}
+
+.main .block-container,
+[data-testid="stMainBlockContainer"] {
+    padding-top: 1rem !important;
+}
