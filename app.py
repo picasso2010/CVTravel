@@ -1,5 +1,7 @@
 ﻿import json
 import os
+import subprocess
+import sys
 import urllib.request
 from datetime import datetime
 from dataclasses import dataclass
@@ -97,6 +99,8 @@ szotar = {
         "varos_kovaszna": "Kovászna",
         "varos_kezdi": "Kézdivásárhely",
         "varos_szentgyorgy": "Sepsiszentgyörgy",
+        "frissites_multitrans_gomb": "🔄 Frissítés a Multitrans oldaláról",
+        "frissites_folyamatban": "Adatok lekérése a Multitrans oldaláról...",
     },
     "Română": {
         "cim": "Transport public",
@@ -155,6 +159,8 @@ szotar = {
         "varos_kovaszna": "Covasna",
         "varos_kezdi": "Târgu Secuiesc",
         "varos_szentgyorgy": "Sfântu Gheorghe",
+        "frissites_multitrans_gomb": "🔄 Actualizare de pe site-ul Multitrans",
+        "frissites_folyamatban": "Se preiau datele de pe site-ul Multitrans...",
     },
     "English": {
         "cim": "Public transportation",
@@ -213,6 +219,8 @@ szotar = {
         "varos_kovaszna": "Covasna",
         "varos_kezdi": "Târgu Secuiesc",
         "varos_szentgyorgy": "Sfântu Gheorghe",
+        "frissites_multitrans_gomb": "🔄 Update from Multitrans website",
+        "frissites_folyamatban": "Fetching data from Multitrans website...",
     }
 }
 
@@ -623,6 +631,27 @@ elif valasztott_oldal == "szentgyorgy":
 
     st.markdown("<br>", unsafe_allow_html=True)
 
+extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
+    if st.button(t["frissites_multitrans_gomb"], key="btn_frissites_multitrans", use_container_width=True):
+        if not os.path.exists(extrage_utvonal):
+            st.error(f"{t['frissites_hiba']} (`extrage.py` nem található)")
+        else:
+            with st.spinner(t["frissites_folyamatban"]):
+                eredmeny = subprocess.run(
+                    [sys.executable, extrage_utvonal],
+                    cwd=os.path.dirname(os.path.abspath(__file__)),
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                )
+            if eredmeny.returncode == 0 and os.path.exists(JSON_FILENAME):
+                st.success(t["frissites_sikeres"])
+                st.rerun()
+            else:
+                st.error(t["frissites_hiba"])
+                if eredmeny.stderr:
+                    st.caption(eredmeny.stderr.strip())
     multitrans_adatok = adatok_betoltese_multitrans()
 
     all_stations = sorted(list(set(s["hu"] for s in multitrans_adatok if "hu" in s)))
