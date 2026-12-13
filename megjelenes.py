@@ -56,12 +56,27 @@ def megjelenit_taxi_kartya(nev: str, varos: str, telefonok: list[str]) -> None:
     )
 
 
-def formaz_narancs_soros_tabla(df: pd.DataFrame, narancs_indexek: list[int]):
-    def szinez_narancs(row):
-        if row.name in narancs_indexek:
+def formaz_menetrend_tabla(
+    df: pd.DataFrame,
+    szurke_indexek: list[int] | None = None,
+    narancs_indexek: list[int] | None = None,
+):
+    szurke_set = set(szurke_indexek or [])
+    narancs_set = set(narancs_indexek or [])
+
+    def szinez_sor(row):
+        if row.name in szurke_set:
+            return [
+                "background-color: rgba(148, 163, 184, 0.14); color: #94a3b8; font-style: italic;"
+            ] * len(row)
+        if row.name in narancs_set:
             return [
                 "background-color: rgba(249, 115, 22, 0.34); color: #fff7ed; font-weight: 700;"
             ] * len(row)
         return ["background-color: #050a14; color: #fb923c;"] * len(row)
 
-    return df.style.apply(szinez_narancs, axis=1)
+    return df.style.apply(szinez_sor, axis=1)
+
+
+def formaz_narancs_soros_tabla(df: pd.DataFrame, narancs_indexek: list[int]):
+    return formaz_menetrend_tabla(df, narancs_indexek=narancs_indexek)
