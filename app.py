@@ -684,6 +684,15 @@ elif valasztott_oldal == "szentgyorgy":
     st.subheader(t["szentgyorgy_cim"])
     st.caption(t["szentgyorgy_alcim"])
 
+    statusz = st.session_state.pop("multitrans_statusz", None)
+    if statusz:
+        if statusz["ok"]:
+            st.success(statusz["uzenet"])
+        else:
+            st.error(statusz["uzenet"])
+            if statusz.get("reszlet"):
+                st.caption(statusz["reszlet"])
+
     megjelenit_apk_kartya(t["apk_cim"], t["apk_leiras"])
 
     _, gomb_col1, gomb_col2, _ = st.columns([0.15, 0.35, 0.35, 0.15])
@@ -706,7 +715,12 @@ elif valasztott_oldal == "szentgyorgy":
         extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
         if st.button(t["frissites_multitrans_gomb"], key="btn_frissites_multitrans", use_container_width=True):
             if not os.path.exists(extrage_utvonal):
-                st.error(f"{t['frissites_hiba']} (`extrage.py` nem található)")
+                st.session_state["multitrans_statusz"] = {
+                    "ok": False,
+                    "uzenet": f"{t['frissites_hiba']} (`extrage.py` nem található)",
+                    "reszlet": "",
+                }
+                st.rerun()
             else:
                 with st.spinner(t["frissites_folyamatban"]):
                     eredmeny = subprocess.run(
@@ -717,13 +731,20 @@ elif valasztott_oldal == "szentgyorgy":
                         encoding="utf-8",
                         errors="replace",
                     )
+                ido_most = most_helyi_ido().strftime("%H:%M:%S")
                 if eredmeny.returncode == 0 and os.path.exists(JSON_FILENAME):
-                    st.success(t["frissites_sikeres"])
-                    st.rerun()
+                    st.session_state["multitrans_statusz"] = {
+                        "ok": True,
+                        "uzenet": f"{t['frissites_sikeres']} ({ido_most})",
+                        "reszlet": "",
+                    }
                 else:
-                    st.error(t["frissites_hiba"])
-                    if eredmeny.stderr:
-                        st.caption(eredmeny.stderr.strip())
+                    st.session_state["multitrans_statusz"] = {
+                        "ok": False,
+                        "uzenet": f"{t['frissites_hiba']} ({ido_most})",
+                        "reszlet": (eredmeny.stderr or "").strip(),
+                    }
+                st.rerun()
 
     st.markdown("<br>", unsafe_allow_html=True)
 
