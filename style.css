@@ -342,3 +342,11 @@ div[data-baseweb="input"] > div:focus-within {
         justify-content: center;
     }
 }
+
+/* Streamlit felső jobb oldali eszköztár / GitHub menü elrejtése */
+[data-testid="stToolbar"],
+[data-testid="stActionButtonIcon"],
+[data-testid="stHeaderActionElements"],
+.stAppDeployButton {
+    display: none !important;
+}
