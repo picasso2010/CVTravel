@@ -616,42 +616,47 @@ elif valasztott_oldal == "szentgyorgy":
 
     megjelenit_apk_kartya(t["apk_cim"], t["apk_leiras"])
 
-    if os.path.exists(APK_FILENAME):
-        with open(APK_FILENAME, "rb") as apk_file:
-            st.download_button(
-                label=t["apk_gomb"],
-                data=apk_file,
-                file_name=APK_FILENAME,
-                mime="application/vnd.android.package-archive",
-                key="btn_download_apk_local",
-                use_container_width=True
-            )
-    else:
-        st.link_button(t["apk_gomb"], APK_URL, use_container_width=True)
+    gomb_col1, gomb_col2, _ = st.columns([0.35, 0.35, 0.30])
+
+    with gomb_col1:
+        if os.path.exists(APK_FILENAME):
+            with open(APK_FILENAME, "rb") as apk_file:
+                st.download_button(
+                    label=t["apk_gomb"],
+                    data=apk_file,
+                    file_name=APK_FILENAME,
+                    mime="application/vnd.android.package-archive",
+                    key="btn_download_apk_local",
+                    use_container_width=True
+                )
+        else:
+            st.link_button(t["apk_gomb"], APK_URL, use_container_width=True)
+
+    with gomb_col2:
+        extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
+        if st.button(t["frissites_multitrans_gomb"], key="btn_frissites_multitrans", use_container_width=True):
+            if not os.path.exists(extrage_utvonal):
+                st.error(f"{t['frissites_hiba']} (`extrage.py` nem található)")
+            else:
+                with st.spinner(t["frissites_folyamatban"]):
+                    eredmeny = subprocess.run(
+                        [sys.executable, extrage_utvonal],
+                        cwd=os.path.dirname(os.path.abspath(__file__)),
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                    )
+                if eredmeny.returncode == 0 and os.path.exists(JSON_FILENAME):
+                    st.success(t["frissites_sikeres"])
+                    st.rerun()
+                else:
+                    st.error(t["frissites_hiba"])
+                    if eredmeny.stderr:
+                        st.caption(eredmeny.stderr.strip())
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
-    if st.button(t["frissites_multitrans_gomb"], key="btn_frissites_multitrans", use_container_width=True):
-        if not os.path.exists(extrage_utvonal):
-            st.error(f"{t['frissites_hiba']} (`extrage.py` nem található)")
-        else:
-            with st.spinner(t["frissites_folyamatban"]):
-                eredmeny = subprocess.run(
-                    [sys.executable, extrage_utvonal],
-                    cwd=os.path.dirname(os.path.abspath(__file__)),
-                    capture_output=True,
-                    text=True,
-                    encoding="utf-8",
-                    errors="replace",
-                )
-            if eredmeny.returncode == 0 and os.path.exists(JSON_FILENAME):
-                st.success(t["frissites_sikeres"])
-                st.rerun()
-            else:
-                st.error(t["frissites_hiba"])
-                if eredmeny.stderr:
-                    st.caption(eredmeny.stderr.strip())
     multitrans_adatok = adatok_betoltese_multitrans()
 
     all_stations = sorted(list(set(s["hu"] for s in multitrans_adatok if "hu" in s)))
