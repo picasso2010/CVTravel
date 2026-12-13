@@ -631,7 +631,7 @@ elif valasztott_oldal == "szentgyorgy":
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
+    extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
     if st.button(t["frissites_multitrans_gomb"], key="btn_frissites_multitrans", use_container_width=True):
         if not os.path.exists(extrage_utvonal):
             st.error(f"{t['frissites_hiba']} (`extrage.py` nem található)")
