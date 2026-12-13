@@ -89,11 +89,19 @@ hr {
 
 /* Gombok */
 .stButton > button,
+.stButton > button *,
+div[data-testid="stLinkButton"] > a,
+div[data-testid="stLinkButton"] > a *,
+div[data-testid="stDownloadButton"] > button,
+div[data-testid="stDownloadButton"] > button * {
+    color: #000000 !important;
+    font-weight: 800 !important;
+}
+
+.stButton > button,
 div[data-testid="stLinkButton"] > a,
 div[data-testid="stDownloadButton"] > button {
     background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
-    color: var(--ink-dark) !important;
-    font-weight: 700 !important;
     font-size: 0.98rem !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     border: 1px solid rgba(253, 186, 116, 0.65) !important;
@@ -341,24 +349,4 @@ div[data-baseweb="input"] > div:focus-within {
         width: 100%;
         justify-content: center;
     }
-}
-
-/* Streamlit felső jobb oldali eszköztár / GitHub menü elrejtése */
-[data-testid="stToolbar"],
-[data-testid="stActionButtonIcon"],
-[data-testid="stHeaderActionElements"],
-.stAppDeployButton {
-    display: none !important;
-}
-
-/* Felső Streamlit fejléc sáv elrejtése és a tartalom feljebb húzása */
-header[data-testid="stHeader"] {
-    display: none !important;
-    height: 0 !important;
-    min-height: 0 !important;
-}
-
-.main .block-container,
-[data-testid="stMainBlockContainer"] {
-    padding-top: 1rem !important;
 }

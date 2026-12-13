@@ -616,7 +616,7 @@ elif valasztott_oldal == "szentgyorgy":
 
     megjelenit_apk_kartya(t["apk_cim"], t["apk_leiras"])
 
-    gomb_col1, gomb_col2, _ = st.columns([0.35, 0.35, 0.30])
+    _, gomb_col1, gomb_col2, _ = st.columns([0.15, 0.35, 0.35, 0.15])
 
     with gomb_col1:
         if os.path.exists(APK_FILENAME):
