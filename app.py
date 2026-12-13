@@ -101,6 +101,13 @@ szotar = {
         "varos_szentgyorgy": "Sepsiszentgyörgy",
         "frissites_multitrans_gomb": "🔄 Frissítés a Multitrans oldaláról",
         "frissites_folyamatban": "Adatok lekérése a Multitrans oldaláról...",
+        "atszallas_1_indulas": "1. Indulás",
+        "atszallas_vonal_1": "Vonal 1",
+        "atszallas_hely": "Átszállási hely",
+        "atszallas_2_indulas": "2. Indulás",
+        "atszallas_vonal_2": "Vonal 2",
+        "atszallas_celallomas": "Célállomás",
+        "nincs_atszallas": "Nem található átszállásos útvonal sem.",
     },
     "Română": {
         "cim": "Transport public",
@@ -161,6 +168,13 @@ szotar = {
         "varos_szentgyorgy": "Sfântu Gheorghe",
         "frissites_multitrans_gomb": "🔄 Actualizare de pe site-ul Multitrans",
         "frissites_folyamatban": "Se preiau datele de pe site-ul Multitrans...",
+        "atszallas_1_indulas": "1. Plecare",
+        "atszallas_vonal_1": "Linia 1",
+        "atszallas_hely": "Loc de schimb",
+        "atszallas_2_indulas": "2. Plecare",
+        "atszallas_vonal_2": "Linia 2",
+        "atszallas_celallomas": "Destinație",
+        "nincs_atszallas": "Nu s-a găsit nicio rută cu schimb.",
     },
     "English": {
         "cim": "Public transportation",
@@ -221,6 +235,13 @@ szotar = {
         "varos_szentgyorgy": "Sfântu Gheorghe",
         "frissites_multitrans_gomb": "🔄 Update from Multitrans website",
         "frissites_folyamatban": "Fetching data from Multitrans website...",
+        "atszallas_1_indulas": "1. Departure",
+        "atszallas_vonal_1": "Line 1",
+        "atszallas_hely": "Transfer stop",
+        "atszallas_2_indulas": "2. Departure",
+        "atszallas_vonal_2": "Line 2",
+        "atszallas_celallomas": "Destination",
+        "nincs_atszallas": "No connecting route found either.",
     }
 }
 
@@ -776,11 +797,23 @@ elif valasztott_oldal == "szentgyorgy":
                     atszallasok = sorted(atszallasok, key=lambda x: x["1. Indulás"])
                     unique_atszallasok = [dict(item) for item in {tuple(d.items()) for d in atszallasok}]
 
+                    forditott_atszallasok = [
+                        {
+                            t["atszallas_1_indulas"]: item["1. Indulás"],
+                            t["atszallas_vonal_1"]: item["Vonal 1"],
+                            t["atszallas_hely"]: item["Átszállási hely"],
+                            t["atszallas_2_indulas"]: item["2. Indulás"],
+                            t["atszallas_vonal_2"]: item["Vonal 2"],
+                            t["atszallas_celallomas"]: item["Célállomás"],
+                        }
+                        for item in unique_atszallasok
+                    ]
+
                     st.markdown(f"#### {t['atszallas']}")
-                    st.dataframe(pd.DataFrame(unique_atszallasok), use_container_width=True, hide_index=True)
+                    st.dataframe(pd.DataFrame(forditott_atszallasok), use_container_width=True, hide_index=True)
                     kiir_frissitesi_datum("szentgyorgy")
                 else:
-                    st.warning("Nem található átszállásos útvonal sem.")
+                    st.warning(t["nincs_atszallas"])
                     kiir_frissitesi_datum("szentgyorgy")
 
 # --- 4. NÉZET: TAXI ELÉRHETŐSÉGEK ---
