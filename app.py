@@ -320,8 +320,10 @@ def kiir_frissitesi_datum(menetrend_kulcs: str):
 
 # --- OLDALSÁV (SIDEBAR) ---
 if os.path.exists("Logo.jpeg"):
-    st.sidebar.image("Logo.jpeg", use_container_width=True)
-
+    try:
+        st.sidebar.image("Logo.jpeg", use_container_width=True)
+    except TypeError:
+        st.sidebar.image("Logo.jpeg", use_column_width=True)
 st.sidebar.markdown("### 🌐 Nyelv / Limba / Language")
 valasztott_nyelv = st.sidebar.selectbox("Nyelv", ["Magyar", "Română", "English"], label_visibility="collapsed")
 t = szotar[valasztott_nyelv]
