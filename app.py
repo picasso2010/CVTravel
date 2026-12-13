@@ -28,7 +28,7 @@ def most_helyi_ido() -> datetime:
 
 
 def multitrans_frissites_lathato_e() -> bool:
-    return os.environ.get("HIDE_MULTITRANS_REFRESH", "0").strip().lower() not in ("1", "true", "yes")
+    return os.environ.get("HIDE_MULTITRANS_REFRESH", "1").strip().lower() not in ("1", "true", "yes")
 
 
 def mobil_latogato_e() -> bool:
