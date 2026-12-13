@@ -27,8 +27,18 @@ def most_helyi_ido() -> datetime:
     return datetime.now(HELYI_IDOZONA)
 
 
-def multitrans_frissites_lathato_e() -> bool:
-    return os.environ.get("HIDE_MULTITRANS_REFRESH", "1").strip().lower() not in ("1", "true", "yes")
+def admin_pin_ertek() -> str:
+    try:
+        titok = str(st.secrets.get("ADMIN_PIN", "")).strip()
+        if titok:
+            return titok
+    except Exception:
+        pass
+    return os.environ.get("ADMIN_PIN", "").strip()
+
+
+def admin_frissites_engedelyezve_e() -> bool:
+    return bool(st.session_state.get("multitrans_admin_feloldva"))
 
 
 def mobil_latogato_e() -> bool:
@@ -704,8 +714,8 @@ elif valasztott_oldal == "szentgyorgy":
 
     megjelenit_apk_kartya(t["apk_cim"], t["apk_leiras"])
 
-    frissites_lathato = multitrans_frissites_lathato_e()
-    if frissites_lathato:
+    admin_engedelyezve = admin_frissites_engedelyezve_e()
+    if admin_engedelyezve:
         _, gomb_col1, gomb_col2, _ = st.columns([0.15, 0.35, 0.35, 0.15])
     else:
         _, gomb_col1, _ = st.columns([0.25, 0.5, 0.25])
@@ -724,7 +734,7 @@ elif valasztott_oldal == "szentgyorgy":
         else:
             st.link_button(t["apk_gomb"], APK_URL, use_container_width=True)
 
-    if frissites_lathato:
+    if admin_engedelyezve:
         with gomb_col2:
             extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
             if st.button(t["frissites_multitrans_gomb"], key="btn_frissites_multitrans", use_container_width=True):
@@ -760,6 +770,22 @@ elif valasztott_oldal == "szentgyorgy":
                             "uzenet": f"{t['frissites_hiba']} ({ido_most})",
                             "reszlet": (eredmeny.stderr or "").strip(),
                         }
+                    st.rerun()
+
+    beallitott_pin = admin_pin_ertek()
+    if beallitott_pin and not admin_engedelyezve:
+        _, pin_col, _ = st.columns([0.3, 0.4, 0.3])
+        with pin_col:
+            with st.expander("🔐", expanded=False):
+                megadott_pin = st.text_input(
+                    "PIN",
+                    type="password",
+                    key="multitrans_admin_pin_input",
+                    label_visibility="collapsed",
+                    placeholder="PIN",
+                )
+                if megadott_pin and megadott_pin == beallitott_pin:
+                    st.session_state["multitrans_admin_feloldva"] = True
                     st.rerun()
 
     st.markdown("<br>", unsafe_allow_html=True)
