@@ -105,6 +105,8 @@ szotar = {
         "apk_gomb": "⬇️ Android alkalmazás letöltése",
         "frissites_sikeres": "A menetrend sikeresen frissítve!",
         "frissites_hiba": "Hiba történt a frissítés során.",
+        "hibas_pin": "Hibás PIN-kód!",
+        "elrejtes_gomb": "🔒 Elrejtés",
         "vonal": "Vonal",
         "celallomas": "Célállomás",
         "atszallas": "🔄 Átszállásos találatok",
@@ -172,6 +174,8 @@ szotar = {
         "apk_gomb": "⬇️ Descarcă aplicația Android",
         "frissites_sikeres": "Orarul a fost actualizat cu succes!",
         "frissites_hiba": "Eroare la actualizare.",
+        "hibas_pin": "Cod PIN incorect!",
+        "elrejtes_gomb": "🔒 Ascunde",
         "vonal": "Linie",
         "celallomas": "Destinație",
         "atszallas": "🔄 Rute cu schimb",
@@ -239,6 +243,8 @@ szotar = {
         "apk_gomb": "⬇️ Download Android app",
         "frissites_sikeres": "Schedule successfully updated!",
         "frissites_hiba": "Error updating data.",
+        "hibas_pin": "Incorrect PIN!",
+        "elrejtes_gomb": "🔒 Hide",
         "vonal": "Line",
         "celallomas": "Destination",
         "atszallas": "🔄 Connecting routes",
@@ -716,7 +722,7 @@ elif valasztott_oldal == "szentgyorgy":
 
     admin_engedelyezve = admin_frissites_engedelyezve_e()
     if admin_engedelyezve:
-        _, gomb_col1, gomb_col2, _ = st.columns([0.15, 0.35, 0.35, 0.15])
+        _, gomb_col1, gomb_col2, gomb_col3, _ = st.columns([0.1, 0.3, 0.34, 0.16, 0.1])
     else:
         _, gomb_col1, _ = st.columns([0.25, 0.5, 0.25])
 
@@ -772,6 +778,11 @@ elif valasztott_oldal == "szentgyorgy":
                         }
                     st.rerun()
 
+        with gomb_col3:
+            if st.button(t["elrejtes_gomb"], key="btn_elrejt_multitrans", use_container_width=True):
+                st.session_state["multitrans_admin_feloldva"] = False
+                st.rerun()
+
     beallitott_pin = admin_pin_ertek()
     if beallitott_pin and not admin_engedelyezve:
         _, pin_col, _ = st.columns([0.3, 0.4, 0.3])
@@ -784,9 +795,12 @@ elif valasztott_oldal == "szentgyorgy":
                     label_visibility="collapsed",
                     placeholder="PIN",
                 )
-                if megadott_pin and megadott_pin == beallitott_pin:
-                    st.session_state["multitrans_admin_feloldva"] = True
-                    st.rerun()
+                if megadott_pin:
+                    if megadott_pin == beallitott_pin:
+                        st.session_state["multitrans_admin_feloldva"] = True
+                        st.rerun()
+                    else:
+                        st.error(t["hibas_pin"])
 
     st.markdown("<br>", unsafe_allow_html=True)
 
