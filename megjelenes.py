@@ -60,9 +60,11 @@ def formaz_menetrend_tabla(
     df: pd.DataFrame,
     szurke_indexek: list[int] | None = None,
     narancs_indexek: list[int] | None = None,
+    zold_indexek: list[int] | None = None,
 ):
     szurke_set = set(szurke_indexek or [])
     narancs_set = set(narancs_indexek or [])
+    zold_set = set(zold_indexek or [])
 
     def szinez_sor(row):
         if row.name in szurke_set:
@@ -72,6 +74,10 @@ def formaz_menetrend_tabla(
         if row.name in narancs_set:
             return [
                 "background-color: rgba(249, 115, 22, 0.34); color: #fff7ed; font-weight: 700;"
+            ] * len(row)
+        if row.name in zold_set:
+            return [
+                "background-color: rgba(34, 197, 94, 0.16); color: #86efac; font-weight: 700;"
             ] * len(row)
         return ["background-color: #050a14; color: #fb923c;"] * len(row)
 
