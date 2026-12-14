@@ -192,6 +192,34 @@ def mar_elment_e(indulas_str: str, aktualis_perc: int) -> bool:
         return ido_perc(indulas_str) < aktualis_perc
     except Exception:
         return False
+def kovetkezo_5_index_keszlet(indulasi_idok: list[str], aktualis_perc: int, limit: int = 5) -> set[int]:
+    kovetkezok: list[tuple[int, int]] = []
+    for idx, ido_str in enumerate(indulasi_idok):
+        try:
+            p = ido_perc(ido_str)
+        except Exception:
+            continue
+        if p >= aktualis_perc:
+            kovetkezok.append((p, idx))
+    kovetkezok.sort(key=lambda elem: (elem[0], elem[1]))
+    return {idx for _, idx in kovetkezok[:limit]}
+def formaz_hatralevo_ido(indulas_str: str, aktualis_perc: int, nyelv: str) -> str:
+    kulonbseg = max(0, ido_perc(indulas_str) - aktualis_perc)
+    orak = kulonbseg // 60
+    percek = kulonbseg % 60
+    if nyelv == "Română":
+        if orak == 0:
+            return f"Peste {percek} de minute"
+        return f"Peste {orak} oră și {percek} de minute"
+    if nyelv == "English":
+        if orak == 0:
+            return f"Next in {percek} minutes"
+        ora_szo = "hour" if orak == 1 else "hours"
+        perc_szo = "minute" if percek == 1 else "minutes"
+        return f"Next in {orak} {ora_szo} and {percek} {perc_szo}"
+    if orak == 0:
+        return f"{percek} perc múlva"
+    return f"{orak} óra {percek} perc múlva"
 def nem_kozlekedik_hetvegen_es_unnepnapokon(honnan: str, hova: str, jaratszam: str, indulas: str) -> bool:
     if jaratszam.strip().lower() != "codreanu":
         return False
@@ -271,9 +299,19 @@ def render_helyi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
     st.markdown(f"### {t['talalat']}: `{helyi_nev(helyi_honnan, nyelv)}` ➔ `{helyi_nev(helyi_hova, nyelv)}`")
     if talalatok:
         st.markdown(f"#### {t['kozvetlen']}")
+        zold_indexek = sorted(kovetkezo_5_index_keszlet([b.indulas for b in talalatok], most_perc))
+        zold_set = set(zold_indexek)
         szurke_indexek = [idx for idx, b in enumerate(talalatok) if mar_elment_e(b.indulas, most_perc)]
-        df_data = [{t["indulas_szoveg"]: normalizal_ido(b.indulas), t["megjegyzes"]: t["mar_elment"] if mar_elment_e(b.indulas, most_perc) else fordit_megjegyzest(b.megjegyzes, t)} for b in talalatok]
-        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(df_data), szurke_indexek=szurke_indexek), use_container_width=True, hide_index=True)
+        df_data = []
+        for idx, b in enumerate(talalatok):
+            if mar_elment_e(b.indulas, most_perc):
+                megj_ertek = t["mar_elment"]
+            elif idx in zold_set:
+                megj_ertek = formaz_hatralevo_ido(b.indulas, most_perc, nyelv)
+            else:
+                megj_ertek = fordit_megjegyzest(b.megjegyzes, t)
+            df_data.append({t["indulas_szoveg"]: normalizal_ido(b.indulas), t["megjegyzes"]: megj_ertek})
+        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(df_data), szurke_indexek=szurke_indexek, zold_indexek=zold_indexek), use_container_width=True, hide_index=True)
         kiir_frissitesi_datum("helyi", t)
         return
     atszallasok, szurke_atszallas_indexek = [], []
@@ -285,15 +323,37 @@ def render_helyi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
                 elment = mar_elment_e(j1.indulas, most_perc)
                 if elment:
                     szurke_atszallas_indexek.append(len(atszallasok))
-                    megj_szoveg = t["mar_elment"]
-                else:
-                    megj_lista = [m for m in [fordit_megjegyzest(j1.megjegyzes, t), fordit_megjegyzest(j2.megjegyzes, t)] if m != "-"]
-                    megj_szoveg = " / ".join(megj_lista) if megj_lista else "-"
-                atszallasok.append({"1. Indulás": normalizal_ido(j1.indulas), "1. Járat": j1.jaratszam, "Átszállás": helyi_nev(j1.hova, nyelv), "2. Indulás": normalizal_ido(j2.indulas), "2. Járat": j2.jaratszam, t["megjegyzes"]: megj_szoveg})
+                atszallasok.append({
+                    "1. Indulás": normalizal_ido(j1.indulas),
+                    "1. Járat": j1.jaratszam,
+                    "Átszállás": helyi_nev(j1.hova, nyelv),
+                    "2. Indulás": normalizal_ido(j2.indulas),
+                    "2. Járat": j2.jaratszam,
+                    "_elment": elment,
+                    "_eredeti_megj": " / ".join([m for m in [fordit_megjegyzest(j1.megjegyzes, t), fordit_megjegyzest(j2.megjegyzes, t)] if m != "-"]) or "-",
+                })
     if atszallasok:
+        zold_atsz_indexek = sorted(kovetkezo_5_index_keszlet([item["1. Indulás"] for item in atszallasok], most_perc))
+        zold_atsz_set = set(zold_atsz_indexek)
+        atsz_sorok = []
+        for idx, item in enumerate(atszallasok):
+            if item["_elment"]:
+                megj_szoveg = t["mar_elment"]
+            elif idx in zold_atsz_set:
+                megj_szoveg = formaz_hatralevo_ido(item["1. Indulás"], most_perc, nyelv)
+            else:
+                megj_szoveg = item["_eredeti_megj"]
+            atsz_sorok.append({
+                "1. Indulás": item["1. Indulás"],
+                "1. Járat": item["1. Járat"],
+                "Átszállás": item["Átszállás"],
+                "2. Indulás": item["2. Indulás"],
+                "2. Járat": item["2. Járat"],
+                t["megjegyzes"]: megj_szoveg,
+            })
         st.info(t["nincs_jarat"])
         st.markdown(f"#### {t['atszallas']}")
-        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(atszallasok), szurke_indexek=szurke_atszallas_indexek), use_container_width=True, hide_index=True)
+        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(atsz_sorok), szurke_indexek=szurke_atszallas_indexek, zold_indexek=zold_atsz_indexek), use_container_width=True, hide_index=True)
     else:
         st.info(t["nincs_semmi"])
     kiir_frissitesi_datum("helyi", t)
@@ -325,26 +385,42 @@ def render_tavolsagi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
         return
     if buszok:
         st.markdown(f"#### {t['buszok']}")
+        zold_busz_indexek = sorted(kovetkezo_5_index_keszlet([b.indulas for b in buszok], most_perc))
+        zold_busz_set = set(zold_busz_indexek)
         sorok_b, narancs_indexek, szurke_busz_indexek = [], [], []
         for idx, b in enumerate(buszok):
             nincs_hetvegen = nem_kozlekedik_hetvegen_es_unnepnapokon(b.honnan, b.hova, b.jaratszam, b.indulas)
             elment = mar_elment_e(b.indulas, most_perc)
-            if nincs_hetvegen:
-                narancs_indexek.append(idx)
             if elment:
                 szurke_busz_indexek.append(idx)
-            megj_ertek = t["mar_elment"] if elment else (t["nincs_hetvegen"] if nincs_hetvegen else fordit_megjegyzest(b.megjegyzes, t))
+                megj_ertek = t["mar_elment"]
+            elif idx in zold_busz_set:
+                megj_ertek = formaz_hatralevo_ido(b.indulas, most_perc, nyelv)
+            else:
+                if nincs_hetvegen:
+                    narancs_indexek.append(idx)
+                megj_ertek = t["nincs_hetvegen"] if nincs_hetvegen else fordit_megjegyzest(b.megjegyzes, t)
             sorok_b.append({"Járat": b.jaratszam, t["indulas_szoveg"]: normalizal_ido(b.indulas), t["megjegyzes"]: megj_ertek})
-        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(sorok_b), szurke_indexek=szurke_busz_indexek, narancs_indexek=narancs_indexek), use_container_width=True, hide_index=True)
+        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(sorok_b), szurke_indexek=szurke_busz_indexek, narancs_indexek=narancs_indexek, zold_indexek=zold_busz_indexek), use_container_width=True, hide_index=True)
         if narancs_indexek:
             megjelenit_narancs_jelmagyarazat(t["hetvegi_magyarazat"])
     else:
         st.write(t["nincs_busz"])
     if vonatok:
         st.markdown(f"#### {t['vonatok']}")
+        zold_vonat_indexek = sorted(kovetkezo_5_index_keszlet([v.indulas for v in vonatok], most_perc))
+        zold_vonat_set = set(zold_vonat_indexek)
         szurke_vonat_indexek = [idx for idx, v in enumerate(vonatok) if mar_elment_e(v.indulas, most_perc)]
-        sorok_v = [{"Járat": v.jaratszam, t["indulas_szoveg"]: normalizal_ido(v.indulas), t["megjegyzes"]: t["mar_elment"] if mar_elment_e(v.indulas, most_perc) else fordit_megjegyzest(v.megjegyzes, t)} for v in vonatok]
-        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(sorok_v), szurke_indexek=szurke_vonat_indexek), use_container_width=True, hide_index=True)
+        sorok_v = []
+        for idx, v in enumerate(vonatok):
+            if mar_elment_e(v.indulas, most_perc):
+                megj_ertek = t["mar_elment"]
+            elif idx in zold_vonat_set:
+                megj_ertek = formaz_hatralevo_ido(v.indulas, most_perc, nyelv)
+            else:
+                megj_ertek = fordit_megjegyzest(v.megjegyzes, t)
+            sorok_v.append({"Járat": v.jaratszam, t["indulas_szoveg"]: normalizal_ido(v.indulas), t["megjegyzes"]: megj_ertek})
+        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(sorok_v), szurke_indexek=szurke_vonat_indexek, zold_indexek=zold_vonat_indexek), use_container_width=True, hide_index=True)
     else:
         st.write(t["nincs_vonat"])
     kiir_frissitesi_datum("tavolsagi", t)
@@ -447,9 +523,19 @@ def render_szentgyorgy(t: dict, nyelv: str) -> None:
     st.markdown(f"### {t['talalat']}: `{szentgyorgy_honnan}` ➔ `{szentgyorgy_hova}`")
     if talalatok:
         st.markdown(f"**{t['talalatok_szama']}:** {len(talalatok)}")
+        zold_idx = sorted(kovetkezo_5_index_keszlet([j["indulas"] for j in talalatok], most_perc))
+        zold_set = set(zold_idx)
         szurke_idx = [idx for idx, j in enumerate(talalatok) if j["elment"]]
-        df_multi = pd.DataFrame([{t["indulas_szoveg"]: j["indulas"], t["vonal"]: j["vonal"], t["celallomas"]: j["cel"], t["megjegyzes"]: t["mar_elment"] if j["elment"] else "-"} for j in talalatok])
-        st.dataframe(formaz_menetrend_tabla(df_multi, szurke_indexek=szurke_idx), use_container_width=True, hide_index=True)
+        df_multi_sorok = []
+        for idx, j in enumerate(talalatok):
+            if j["elment"]:
+                megj_ertek = t["mar_elment"]
+            elif idx in zold_set:
+                megj_ertek = formaz_hatralevo_ido(j["indulas"], most_perc, nyelv)
+            else:
+                megj_ertek = "-"
+            df_multi_sorok.append({t["indulas_szoveg"]: j["indulas"], t["vonal"]: j["vonal"], t["celallomas"]: j["cel"], t["megjegyzes"]: megj_ertek})
+        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(df_multi_sorok), szurke_indexek=szurke_idx, zold_indexek=zold_idx), use_container_width=True, hide_index=True)
         kiir_frissitesi_datum("szentgyorgy", t)
         return
     st.info(t["nincs_ma_jarat"])
@@ -485,10 +571,20 @@ def render_szentgyorgy(t: dict, nyelv: str) -> None:
             if kulcs not in latott:
                 latott.add(kulcs)
                 unique_atszallasok.append(item)
+        zold_atsz = sorted(kovetkezo_5_index_keszlet([item["1. Indulás"] for item in unique_atszallasok], most_perc))
+        zold_atsz_set = set(zold_atsz)
         szurke_atsz = [idx for idx, item in enumerate(unique_atszallasok) if item["elment"]]
-        forditott = [{t["atszallas_1_indulas"]: item["1. Indulás"], t["atszallas_vonal_1"]: item["Vonal 1"], t["atszallas_hely"]: item["Átszállási hely"], t["atszallas_2_indulas"]: item["2. Indulás"], t["atszallas_vonal_2"]: item["Vonal 2"], t["atszallas_celallomas"]: item["Célállomás"], t["megjegyzes"]: t["mar_elment"] if item["elment"] else "-"} for item in unique_atszallasok]
+        forditott = []
+        for idx, item in enumerate(unique_atszallasok):
+            if item["elment"]:
+                megj_ertek = t["mar_elment"]
+            elif idx in zold_atsz_set:
+                megj_ertek = formaz_hatralevo_ido(item["1. Indulás"], most_perc, nyelv)
+            else:
+                megj_ertek = "-"
+            forditott.append({t["atszallas_1_indulas"]: item["1. Indulás"], t["atszallas_vonal_1"]: item["Vonal 1"], t["atszallas_hely"]: item["Átszállási hely"], t["atszallas_2_indulas"]: item["2. Indulás"], t["atszallas_vonal_2"]: item["Vonal 2"], t["atszallas_celallomas"]: item["Célállomás"], t["megjegyzes"]: megj_ertek})
         st.markdown(f"#### {t['atszallas']}")
-        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(forditott), szurke_indexek=szurke_atsz), use_container_width=True, hide_index=True)
+        st.dataframe(formaz_menetrend_tabla(pd.DataFrame(forditott), szurke_indexek=szurke_atsz, zold_indexek=zold_atsz), use_container_width=True, hide_index=True)
     else:
         st.warning(t["nincs_atszallas"])
     kiir_frissitesi_datum("szentgyorgy", t)
