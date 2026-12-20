@@ -17,6 +17,7 @@ from megjelenes import (
     megjelenit_frissitesi_datum,
     megjelenit_narancs_jelmagyarazat,
     megjelenit_taxi_kartya,
+    megjelenit_taxi_varos_lista,
 )
 HELYI_IDOZONA = ZoneInfo("Europe/Bucharest")
 MENETREND_DATUMOK = {"helyi": "2026-11-24", "tavolsagi": "2026-12-09", "szentgyorgy": "2026-11-24"}
@@ -591,22 +592,64 @@ def render_szentgyorgy(t: dict, nyelv: str) -> None:
 def render_taxi(t: dict) -> None:
     st.subheader(t["taxi_cim"])
     st.caption(t["taxi_alcim"])
-    col_t1, col_t2 = st.columns(2)
-    varos_opciok = {"all": t["taxi_osszes_varos"], "varos_kovaszna": t["varos_kovaszna"], "varos_kezdi": t["varos_kezdi"], "varos_szentgyorgy": t["varos_szentgyorgy"]}
-    with col_t1:
-        valasztott_varos = st.selectbox(t["taxi_varos_szuro"], options=list(varos_opciok.keys()), format_func=lambda k: varos_opciok[k], key="taxi_varos_select")
-    with col_t2:
-        taxi_keresoszo = st.text_input(t["taxi_kereses"], placeholder=t["taxi_kereses_placeholder"], key="taxi_search_input").strip().lower()
-    st.markdown("<br>", unsafe_allow_html=True)
-    szurt_taxik = [item for item in TAXI_ADATOK if (valasztott_varos == "all" or item["varos_kulcs"] == valasztott_varos) and (not taxi_keresoszo or taxi_keresoszo in item["nev"].lower() or any(taxi_keresoszo.replace(" ", "") in tel.replace(" ", "") for tel in item["telefonok"]))]
-    if not szurt_taxik:
+
+    varos_kulcsok = ["varos_kovaszna", "varos_kezdi", "varos_szentgyorgy"]
+    varos_csoportok = [
+        (kulcs, [item for item in TAXI_ADATOK if item["varos_kulcs"] == kulcs])
+        for kulcs in varos_kulcsok
+    ]
+    varos_csoportok = [(kulcs, taxik) for kulcs, taxik in varos_csoportok if taxik]
+
+    if not varos_csoportok:
         st.info(t["taxi_nincs_talalat"])
         return
-    for idx, item in enumerate(szurt_taxik):
-        if idx % 2 == 0:
-            taxi_cols = st.columns(2)
-        with taxi_cols[idx % 2]:
-            megjelenit_taxi_kartya(nev=item["nev"], varos=t[item["varos_kulcs"]], telefonok=item["telefonok"])
+
+    st.session_state.setdefault("taxi_kartya_idx", 0)
+    idx = st.session_state["taxi_kartya_idx"] % len(varos_csoportok)
+    st.session_state["taxi_kartya_idx"] = idx
+
+    def _leptet_varost(irany: int) -> None:
+        st.session_state["taxi_kartya_idx"] = (
+            st.session_state["taxi_kartya_idx"] + irany
+        ) % len(varos_csoportok)
+
+    kulcs, taxik = varos_csoportok[idx]
+
+    with st.container(key="taxi_city_card_wrap"):
+        fej_cols = st.columns([0.2, 0.2, 0.58, 0.22], vertical_alignment="center")
+        with fej_cols[0]:
+            st.button(
+                "‹",
+                key="taxi_prev_btn",
+                type="tertiary",
+                use_container_width=True,
+                help="Előző város",
+                on_click=_leptet_varost,
+                args=(-1,),
+            )
+        with fej_cols[2]:
+            st.button(
+                "›",
+                key="taxi_next_btn",
+                type="tertiary",
+                use_container_width=True,
+                help="Következő város",
+                on_click=_leptet_varost,
+                args=(1,),
+            )
+        with fej_cols[1]:
+            st.markdown(
+                f'<div class="taxi-city-title-inline">🚕 {t[kulcs]}'
+                f'<span class="taxi-city-sub-inline"> · {len(taxik)} elérhetőség</span></div>',
+                unsafe_allow_html=True,
+            )
+        with fej_cols[3]:
+            st.markdown(
+                f'<div class="taxi-city-counter-wrap"><span class="taxi-city-counter">{idx + 1} / {len(varos_csoportok)}</span></div>',
+                unsafe_allow_html=True,
+            )
+
+        megjelenit_taxi_varos_lista(taxik)
 def main() -> None:
     st.set_page_config(page_title="Utazás", page_icon="✈️", layout="wide", initial_sidebar_state="collapsed" if mobil_latogato_e() else "expanded")
     alkalmaz_stilus("style.css")

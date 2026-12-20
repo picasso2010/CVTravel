@@ -15,6 +15,7 @@
     --ink-dark: #06080d;
 }
 
+/* Alap elrendezés */
 html, body, [data-testid="stAppViewContainer"] {
     background:
         radial-gradient(circle at 12% 8%, rgba(251, 146, 60, 0.11), transparent 36%),
@@ -28,10 +29,7 @@ html, body, [data-testid="stAppViewContainer"] {
 .main .block-container,
 [data-testid="stMainBlockContainer"] {
     max-width: 92rem !important;
-    padding-left: 2.5rem !important;
-    padding-right: 2.5rem !important;
-    padding-top: 2rem !important;
-    padding-bottom: 3.5rem !important;
+    padding: 2rem 2.5rem 3.5rem 2.5rem !important;
 }
 
 /* Oldalsáv */
@@ -40,6 +38,45 @@ html, body, [data-testid="stAppViewContainer"] {
     border-right: 1px solid var(--border-subtle) !important;
 }
 
+[data-testid="stSidebar"] [data-testid="stImage"] img {
+    border-radius: 50% !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    border: 2px solid var(--accent-orange) !important;
+    box-shadow: 0 0 24px rgba(251, 146, 60, 0.28);
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 8px;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    background-color: rgba(7, 13, 25, 0.85) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 12px !important;
+    padding: 11px 14px !important;
+    margin-bottom: 0 !important;
+    transition: all 0.16s ease;
+    cursor: pointer;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+    border-color: rgba(251, 146, 60, 0.65) !important;
+    background-color: rgba(251, 146, 60, 0.1) !important;
+    transform: translateX(2px);
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] > label[data-checked="true"],
+[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background: linear-gradient(135deg, rgba(251, 146, 60, 0.22) 0%, rgba(234, 88, 12, 0.22) 100%) !important;
+    border-color: var(--accent-orange) !important;
+    box-shadow: inset 3px 0 0 var(--accent-orange);
+}
+
+/* Tipográfia és elválasztók */
 h1, h2, h3, h4, p, label, span {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
@@ -48,7 +85,6 @@ h1, h2, h3, h4, p, label {
     color: var(--accent-orange) !important;
 }
 
-/* Streamlit Material ikonok védelme */
 [data-testid="stIconMaterial"],
 .material-symbols-rounded,
 .material-symbols-outlined {
@@ -87,7 +123,7 @@ hr {
     margin: 22px 0 !important;
 }
 
-/* Gombok */
+/* Alap gombok */
 .stButton > button,
 .stButton > button *,
 div[data-testid="stLinkButton"] > a,
@@ -126,7 +162,7 @@ div[data-testid="stDownloadButton"] > button:active {
     transform: translateY(0);
 }
 
-/* Select és input mezők */
+/* Űrlapmezők és táblázatok */
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {
     background-color: var(--bg-input) !important;
@@ -147,47 +183,6 @@ div[data-baseweb="input"] > div:focus-within {
     box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.18) !important;
 }
 
-/* Oldalsáv navigáció (radio) gombosítása */
-[data-testid="stSidebar"] div[role="radiogroup"] {
-    gap: 8px;
-}
-
-[data-testid="stSidebar"] div[role="radiogroup"] > label {
-    background-color: rgba(7, 13, 25, 0.85) !important;
-    border: 1px solid var(--border-subtle) !important;
-    border-radius: 12px !important;
-    padding: 11px 14px !important;
-    margin-bottom: 0 !important;
-    transition: all 0.16s ease;
-    cursor: pointer;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-}
-
-[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
-    border-color: rgba(251, 146, 60, 0.65) !important;
-    background-color: rgba(251, 146, 60, 0.1) !important;
-    transform: translateX(2px);
-}
-
-[data-testid="stSidebar"] div[role="radiogroup"] > label[data-checked="true"],
-[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(135deg, rgba(251, 146, 60, 0.22) 0%, rgba(234, 88, 12, 0.22) 100%) !important;
-    border-color: var(--accent-orange) !important;
-    box-shadow: inset 3px 0 0 var(--accent-orange);
-}
-
-/* Kör alakú logó az oldalsávban */
-[data-testid="stSidebar"] [data-testid="stImage"] img {
-    border-radius: 50% !important;
-    aspect-ratio: 1 / 1 !important;
-    object-fit: cover !important;
-    border: 2px solid var(--accent-orange) !important;
-    box-shadow: 0 0 24px rgba(251, 146, 60, 0.28);
-}
-
-/* Táblázatok */
 [data-testid="stDataFrame"] {
     border: 1px solid var(--border-subtle) !important;
     border-radius: 14px !important;
@@ -195,7 +190,7 @@ div[data-baseweb="input"] > div:focus-within {
     background-color: var(--bg-card) !important;
 }
 
-/* APK letöltő kártya */
+/* APK kártya, jelmagyarázat, dátum */
 .apk-box {
     position: relative;
     background: linear-gradient(135deg, rgba(251, 146, 60, 0.12) 0%, rgba(7, 13, 25, 0.94) 65%);
@@ -222,47 +217,95 @@ div[data-baseweb="input"] > div:focus-within {
     line-height: 1.5;
 }
 
-/* Taxi kártyák */
-.taxi-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 12px;
-    backdrop-filter: blur(8px);
-    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+.orange-legend {
+    background-color: rgba(251, 146, 60, 0.14);
+    border: 1px solid rgba(251, 146, 60, 0.5);
+    border-left: 5px solid var(--accent-orange);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 0.94rem;
+    color: var(--accent-orange-bright) !important;
 }
 
-.taxi-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-accent);
-    box-shadow: 0 12px 26px -12px rgba(251, 146, 60, 0.3);
+.updated-meta {
+    font-family: 'JetBrains Mono', monospace !important;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted) !important;
+    text-align: right;
+    letter-spacing: 0.02em;
 }
 
-.taxi-header {
+/* Taxi városkártya (fejléc + lista egy keretben) */
+div[class*="st-key-taxi_city_card_wrap"] {
+    background: linear-gradient(160deg, rgba(251, 146, 60, 0.10) 0%, var(--bg-card) 45%);
+    border: 1px solid var(--border-accent);
+    border-radius: 18px;
+    padding: 18px 22px 22px 22px;
+    box-shadow: 0 16px 36px -18px rgba(251, 146, 60, 0.42);
+}
+
+div[class*="st-key-taxi_city_card_wrap"] > div[data-testid="stHorizontalBlock"]:first-child {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.taxi-city-title-inline {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--accent-orange-bright) !important;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.taxi-city-sub-inline {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted) !important;
+    margin-left: 6px;
+}
+
+.taxi-city-counter-wrap {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
+    justify-content: flex-end;
 }
 
-.taxi-name {
-    font-size: 1.12rem;
+.taxi-city-counter {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(251, 146, 60, 0.16);
+    border: 1px solid rgba(251, 146, 60, 0.5);
+    color: var(--accent-orange-bright) !important;
+    white-space: nowrap;
+}
+
+.taxi-city-body {
+    margin-top: 2px;
+}
+
+.taxi-city-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.taxi-entry {
+    background: rgba(3, 6, 12, 0.72);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.taxi-entry-name {
+    font-size: 1.05rem;
     font-weight: 700;
     color: var(--accent-orange) !important;
-    letter-spacing: -0.01em;
-}
-
-.taxi-badge {
-    font-family: 'JetBrains Mono', monospace !important;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background-color: rgba(251, 146, 60, 0.14);
-    color: var(--accent-orange-bright) !important;
-    border: 1px solid rgba(251, 146, 60, 0.45);
+    margin-bottom: 10px;
 }
 
 .taxi-phones {
@@ -294,26 +337,47 @@ div[data-baseweb="input"] > div:focus-within {
     transform: translateY(-1px);
 }
 
-/* Narancssárga figyelmeztető jelmagyarázat */
-.orange-legend {
-    background-color: rgba(251, 146, 60, 0.14);
-    border: 1px solid rgba(251, 146, 60, 0.5);
-    border-left: 5px solid var(--accent-orange);
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin-top: 12px;
-    font-size: 0.94rem;
-    color: var(--accent-orange-bright) !important;
+/* Taxi kártya fejlécében lévő váltógombok (tertiary / borderless stílus, nagyobb felirattal) */
+div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"],
+div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] * {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--text-muted) !important;
 }
 
-/* Diszkrét frissítési dátum */
-.updated-meta {
-    font-family: 'JetBrains Mono', monospace !important;
-    margin-top: 12px;
-    font-size: 0.8rem;
-    color: var(--text-muted) !important;
-    text-align: right;
-    letter-spacing: 0.02em;
+div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border-radius: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] p,
+div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] span,
+div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] div {
+    font-size: 2.75rem !important;
+    font-weight: 500 !important;
+    line-height: 0.85 !important;
+}
+
+div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"]:hover {
+    background: rgba(251, 146, 60, 0.14) !important;
+    color: var(--accent-orange-bright) !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"]:active {
+    background: rgba(251, 146, 60, 0.22) !important;
+    transform: none !important;
 }
 
 /* Mobil nézet */
@@ -325,10 +389,7 @@ div[data-baseweb="input"] > div:focus-within {
     .main .block-container,
     [data-testid="stMainBlockContainer"] {
         max-width: 100% !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-        padding-top: 1.25rem !important;
-        padding-bottom: 2.5rem !important;
+        padding: 1.25rem 1rem 2.5rem 1rem !important;
     }
 
     [data-testid="stSidebar"] div[role="radiogroup"] > label {
@@ -339,14 +400,45 @@ div[data-baseweb="input"] > div:focus-within {
         padding: 10px 12px !important;
     }
 
-    .taxi-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
+    div[class*="st-key-taxi_city_card_wrap"] {
+        padding: 14px 16px 18px 16px;
+    }
+
+    .taxi-city-title-inline {
+        font-size: 1.1rem;
+    }
+
+    .taxi-city-sub-inline {
+        display: block;
+        margin-left: 0;
+        margin-top: 2px;
+        font-size: 0.82rem;
     }
 
     .taxi-phone-btn {
         width: 100%;
         justify-content: center;
     }
+
+    div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+    }
+
+    div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] p,
+    div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] span,
+    div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] div {
+        font-size: 2.25rem !important;
+        line-height: 0.85 !important;
+    }
+}
+/* Felső Streamlit toolbar / Deploy / GitHub sáv elrejtése */
+header[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+#MainMenu {
+    display: none !important;
+    visibility: hidden !important;
 }

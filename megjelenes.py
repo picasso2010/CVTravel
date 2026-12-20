@@ -86,3 +86,22 @@ def formaz_menetrend_tabla(
 
 def formaz_narancs_soros_tabla(df: pd.DataFrame, narancs_indexek: list[int]):
     return formaz_menetrend_tabla(df, narancs_indexek=narancs_indexek)
+
+def megjelenit_taxi_varos_lista(taxik: list[dict]) -> None:
+    kartyak_html = []
+    for item in taxik:
+        gombok_html = "".join(
+            f'<a class="taxi-phone-btn" href="tel:{tel.replace(" ", "")}">📞 {tel}</a>'
+            for tel in item["telefonok"]
+        )
+        kartyak_html.append(
+            f'<div class="taxi-entry">'
+            f'<div class="taxi-entry-name">{item["nev"]}</div>'
+            f'<div class="taxi-phones">{gombok_html}</div>'
+            f'</div>'
+        )
+
+    st.markdown(
+        f'<div class="taxi-city-body"><div class="taxi-city-list">{"".join(kartyak_html)}</div></div>',
+        unsafe_allow_html=True,
+    )
