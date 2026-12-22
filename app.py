@@ -78,6 +78,7 @@ SZOTAR = {
         "taxi_osszes_varos": "Összes város", "taxi_kereses": "Keresés név vagy telefonszám alapján:",
         "taxi_kereses_placeholder": "Pl. Capitaly, Tóth József, 0740...",
         "taxi_nincs_talalat": "Nincs a keresésnek megfelelő taxis elérhetőség.",
+        "taxi_elerhetoseg_db": "elérhetőség", "taxi_elozo_varos": "Előző város", "taxi_kovetkezo_varos": "Következő város",
         "varos_kovaszna": "Kovászna", "varos_kezdi": "Kézdivásárhely", "varos_szentgyorgy": "Sepsiszentgyörgy",
         "frissites_multitrans_gomb": "🔄 Frissítés a Multitrans oldaláról",
         "frissites_folyamatban": "Adatok lekérése a Multitrans oldaláról...",
@@ -114,6 +115,7 @@ SZOTAR = {
         "taxi_osszes_varos": "Toate orașele", "taxi_kereses": "Caută după nume sau număr de telefon:",
         "taxi_kereses_placeholder": "Ex. Capitaly, Tóth József, 0740...",
         "taxi_nincs_talalat": "Nu s-au găsit contacte taxi pentru căutarea ta.",
+        "taxi_elerhetoseg_db": "contacte", "taxi_elozo_varos": "Orașul anterior", "taxi_kovetkezo_varos": "Orașul următor",
         "varos_kovaszna": "Covasna", "varos_kezdi": "Târgu Secuiesc", "varos_szentgyorgy": "Sfântu Gheorghe",
         "frissites_multitrans_gomb": "🔄 Actualizare de pe site-ul Multitrans",
         "frissites_folyamatban": "Se preiau datele de pe site-ul Multitrans...",
@@ -150,6 +152,7 @@ SZOTAR = {
         "taxi_osszes_varos": "All cities", "taxi_kereses": "Search by name or phone number:",
         "taxi_kereses_placeholder": "E.g. Capitaly, Tóth József, 0740...",
         "taxi_nincs_talalat": "No matching taxi contacts found.",
+        "taxi_elerhetoseg_db": "contacts", "taxi_elozo_varos": "Previous city", "taxi_kovetkezo_varos": "Next city",
         "varos_kovaszna": "Covasna", "varos_kezdi": "Târgu Secuiesc", "varos_szentgyorgy": "Sfântu Gheorghe",
         "frissites_multitrans_gomb": "🔄 Update from Multitrans website",
         "frissites_folyamatban": "Fetching data from Multitrans website...",
@@ -623,7 +626,7 @@ def render_taxi(t: dict) -> None:
                 key="taxi_prev_btn",
                 type="tertiary",
                 use_container_width=True,
-                help="Előző város",
+                help=t["taxi_elozo_varos"],
                 on_click=_leptet_varost,
                 args=(-1,),
             )
@@ -633,14 +636,14 @@ def render_taxi(t: dict) -> None:
                 key="taxi_next_btn",
                 type="tertiary",
                 use_container_width=True,
-                help="Következő város",
+                help=t["taxi_kovetkezo_varos"],
                 on_click=_leptet_varost,
                 args=(1,),
             )
         with fej_cols[1]:
             st.markdown(
                 f'<div class="taxi-city-title-inline">🚕 {t[kulcs]}'
-                f'<span class="taxi-city-sub-inline"> · {len(taxik)} elérhetőség</span></div>',
+                f'<span class="taxi-city-sub-inline"> · {len(taxik)} {t["taxi_elerhetoseg_db"]}</span></div>',
                 unsafe_allow_html=True,
             )
         with fej_cols[3]:
