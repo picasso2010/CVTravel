@@ -884,7 +884,7 @@ def render_taxi(t: dict) -> None:
     kulcs, taxik = varos_csoportok[idx]
 
     with st.container(key="taxi_city_card_wrap"):
-        fej_cols = st.columns([0.2, 0.2, 0.58, 0.22], vertical_alignment="center")
+        fej_cols = st.columns([0.09, 0.58, 0.09, 0.24], vertical_alignment="center")
         with fej_cols[0]:
             st.button(
                 "‹",
@@ -894,6 +894,12 @@ def render_taxi(t: dict) -> None:
                 help=t["taxi_elozo_varos"],
                 on_click=_leptet_varost,
                 args=(-1,),
+            )
+        with fej_cols[1]:
+            st.markdown(
+                f'<div class="taxi-city-title-inline">🚕 {t[kulcs]}'
+                f'<span class="taxi-city-sub-inline"> · {len(taxik)} {t["taxi_elerhetoseg_db"]}</span></div>',
+                unsafe_allow_html=True,
             )
         with fej_cols[2]:
             st.button(
@@ -905,12 +911,6 @@ def render_taxi(t: dict) -> None:
                 on_click=_leptet_varost,
                 args=(1,),
             )
-        with fej_cols[1]:
-            st.markdown(
-                f'<div class="taxi-city-title-inline">🚕 {t[kulcs]}'
-                f'<span class="taxi-city-sub-inline"> · {len(taxik)} {t["taxi_elerhetoseg_db"]}</span></div>',
-                unsafe_allow_html=True,
-            )
         with fej_cols[3]:
             st.markdown(
                 f'<div class="taxi-city-counter-wrap"><span class="taxi-city-counter">{idx + 1} / {len(varos_csoportok)}</span></div>',
@@ -918,7 +918,6 @@ def render_taxi(t: dict) -> None:
             )
 
         megjelenit_taxi_varos_lista(taxik)
-
 
 def main() -> None:
     st.set_page_config(

@@ -253,15 +253,18 @@ div[class*="st-key-taxi_city_card_wrap"] > div[data-testid="stHorizontalBlock"]:
 }
 
 .taxi-city-title-inline {
-    font-size: 1.3rem;
+    font-size: clamp(1.05rem, 1.35vw, 1.28rem);
     font-weight: 800;
     color: var(--accent-orange-bright) !important;
     letter-spacing: -0.02em;
     line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .taxi-city-sub-inline {
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 500;
     color: var(--text-muted) !important;
     margin-left: 6px;
@@ -274,9 +277,9 @@ div[class*="st-key-taxi_city_card_wrap"] > div[data-testid="stHorizontalBlock"]:
 
 .taxi-city-counter {
     font-family: 'JetBrains Mono', monospace !important;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    padding: 6px 12px;
+    padding: 5px 10px;
     border-radius: 999px;
     background: rgba(251, 146, 60, 0.16);
     border: 1px solid rgba(251, 146, 60, 0.5);
@@ -342,7 +345,7 @@ div[class*="st-key-taxi_city_card_wrap"] > div[data-testid="stHorizontalBlock"]:
     transform: translateY(-1px);
 }
 
-/* Taxi kártya fejlécében lévő váltógombok (tertiary / borderless stílus, nagyobb felirattal) */
+/* Taxi kártya fejlécében lévő váltógombok (tertiary / borderless stílus, kompakt méretben) */
 div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"],
 div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] * {
     background: transparent !important;
@@ -353,12 +356,12 @@ div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] *
 }
 
 div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] {
-    width: 56px !important;
-    height: 56px !important;
-    min-width: 56px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
     padding: 0 !important;
     margin: 0 auto !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -368,7 +371,7 @@ div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] {
 div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] p,
 div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] span,
 div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] div {
-    font-size: 2.75rem !important;
+    font-size: 2.1rem !important;
     font-weight: 500 !important;
     line-height: 0.85 !important;
 }
@@ -410,14 +413,16 @@ div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"]:a
     }
 
     .taxi-city-title-inline {
-        font-size: 1.1rem;
+        font-size: 0.98rem;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
     }
 
     .taxi-city-sub-inline {
-        display: block;
-        margin-left: 0;
-        margin-top: 2px;
-        font-size: 0.82rem;
+        display: inline;
+        margin-left: 4px;
+        font-size: 0.78rem;
     }
 
     .taxi-city-grid {
@@ -430,15 +435,15 @@ div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"]:a
     }
 
     div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] {
-        width: 48px !important;
-        height: 48px !important;
-        min-width: 48px !important;
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
     }
 
     div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] p,
     div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] span,
     div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"] div {
-        font-size: 2.25rem !important;
+        font-size: 1.85rem !important;
         line-height: 0.85 !important;
     }
 }
