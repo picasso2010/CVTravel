@@ -237,7 +237,7 @@ div[data-baseweb="input"] > div:focus-within {
     letter-spacing: 0.02em;
 }
 
-/* Taxi városkártya (fejléc + lista egy keretben) */
+/* Taxi városkártya (fejléc + rácsos lista egy keretben) */
 div[class*="st-key-taxi_city_card_wrap"] {
     background: linear-gradient(160deg, rgba(251, 146, 60, 0.10) 0%, var(--bg-card) 45%);
     border: 1px solid var(--border-accent);
@@ -288,45 +288,50 @@ div[class*="st-key-taxi_city_card_wrap"] > div[data-testid="stHorizontalBlock"]:
     margin-top: 2px;
 }
 
-.taxi-city-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+.taxi-city-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    align-items: stretch;
 }
 
 .taxi-entry {
-    background: rgba(3, 6, 12, 0.72);
+    background: rgba(3, 6, 12, 0.78);
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
-    padding: 14px 16px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
 }
 
 .taxi-entry-name {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 700;
     color: var(--accent-orange) !important;
-    margin-bottom: 10px;
+    margin-bottom: 0;
 }
 
 .taxi-phones {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 }
 
 .taxi-phone-btn {
     font-family: 'JetBrains Mono', monospace !important;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     background-color: rgba(3, 6, 12, 0.92);
     border: 1px solid rgba(251, 146, 60, 0.5);
     color: var(--accent-orange) !important;
     text-decoration: none !important;
     font-weight: 600;
-    font-size: 0.92rem;
-    padding: 9px 14px;
-    border-radius: 10px;
+    font-size: 0.88rem;
+    padding: 7px 11px;
+    border-radius: 9px;
     transition: all 0.15s ease;
 }
 
@@ -415,8 +420,12 @@ div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"]:a
         font-size: 0.82rem;
     }
 
+    .taxi-city-grid {
+        grid-template-columns: 1fr;
+    }
+
     .taxi-phone-btn {
-        width: 100%;
+        flex: 1 1 auto;
         justify-content: center;
     }
 
@@ -433,6 +442,7 @@ div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"]:a
         line-height: 0.85 !important;
     }
 }
+
 /* Felső Streamlit toolbar / Deploy / GitHub sáv elrejtése */
 header[data-testid="stHeader"],
 [data-testid="stToolbar"],
