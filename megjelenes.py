@@ -77,12 +77,11 @@ def formaz_menetrend_tabla(
             ] * len(row)
         if row.name in zold_set:
             return [
-                "background-color: rgba(34, 197, 94, 0.16); color: #86efac; font-weight: 700;"
+                "background-color: #050a14; color: #4ade80; font-weight: 700;"
             ] * len(row)
         return ["background-color: #050a14; color: #fb923c;"] * len(row)
 
     return df.style.apply(szinez_sor, axis=1)
-
 
 def formaz_narancs_soros_tabla(df: pd.DataFrame, narancs_indexek: list[int]):
     return formaz_menetrend_tabla(df, narancs_indexek=narancs_indexek)
