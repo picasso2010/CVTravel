@@ -76,9 +76,9 @@ TAXI_ADATOK = [
 ]
 SZOTAR = {
     "Magyar": {
-        "cim": "Tömegközlekedés", "alcim": "Kovászna — Kézdivásárhely — Szentgyörgy", "menu_cim": "🧭 Navigáció",
+        "cim": "Tömegközlekedés", "alcim": "Kovászna — Kézdivásárhely — Sepsiszentgyörgy", "menu_cim": "🧭 Navigáció",
         "ful_helyi": "Kovásznai helyi járatok", "ful_tavolsagi": "🚆 Interurbán járatok (Kézdivásárhely / Szentgyörgy)",
-        "ful_szentgyorgy": "🚌 Szentgyörgy (Multitrans)", "ful_taxi": "🚕 Taxi elérhetőségek",
+        "ful_szentgyorgy": "🚌 Sepsiszentgyörgy (Multitrans)", "ful_taxi": "🚕 Taxi elérhetőségek",
         "kereses_fejlec": "🔍 Útvonal keresése", "honnan": "Honnan indulnál?", "hova": "Hova utaznál?",
         "indulas_cimke": "Indulás", "cel_cimke": "Célállomás",
         "gomb": "Járatok keresése", "hiba_ugyanaz": "Az indulási és az érkezési helyszín nem lehet azonos!",
