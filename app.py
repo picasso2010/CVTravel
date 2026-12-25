@@ -644,7 +644,7 @@ def render_tavolsagi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
 
 
 def render_szentgyorgy(t: dict, nyelv: str) -> None:
-    st.subheader(t["szentgyorgy_cim"])
+    megjelenit_cim_cimerrel(t["szentgyorgy_cim"], "sf_cimer.png")
     st.caption(t["szentgyorgy_alcim"])
     statusz = st.session_state.pop("multitrans_statusz", None)
     if statusz:
