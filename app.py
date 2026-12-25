@@ -558,7 +558,7 @@ def render_tavolsagi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
         hova=valasztott_hova_nev,
         honnan_cimke=t["indulas_cimke"],
         hova_cimke=t["cel_cimke"],
-        kozlekedes_ikon="",
+        kozlekedes_ikon="-",
     )
     buszok = [j for j in talalatok if j.tipus == "Busz"]
     vonatok = [j for j in talalatok if j.tipus == "Vonat"]
