@@ -150,6 +150,11 @@ def megjelenit_utvonal_fejlec(
         f'</div>'
         f'</div>'
     )
+    jarmu_html = (
+        f'<span class="route-vehicle">{kozlekedes_ikon}</span>'
+        if kozlekedes_ikon
+        else ""
+    )
     st.markdown(html, unsafe_allow_html=True)
 
 def formaz_menetrend_tabla(
