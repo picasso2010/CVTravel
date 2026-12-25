@@ -49,7 +49,7 @@ TAVOLSAGI_HELYSZINEK = {
 HELYI_HELYSZIN_FORDITASOK = {
     "Magyar": {
         "Centru": "Városközpont - Dozsa György utca, 1 szám",
-        "Voinesti": "Vajnafalva - Mihai Eminescu utca 225 szám",
+        "Voinesti": "Vajnafalva - Mihai Eminescu utca, 225 szám",
         "Gara": "Vasutállomás - Állomás utca",
     },
     "Română": {
