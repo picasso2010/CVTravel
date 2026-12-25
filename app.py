@@ -18,6 +18,7 @@ from megjelenes import (
     megjelenit_narancs_jelmagyarazat,
     megjelenit_taxi_kartya,
     megjelenit_taxi_varos_lista,
+    megjelenit_utvonal_fejlec,
 )
 
 HELYI_IDOZONA = ZoneInfo("Europe/Bucharest")
@@ -78,6 +79,7 @@ SZOTAR = {
         "ful_helyi": "🚌 Kovásznai helyi járatok", "ful_tavolsagi": "🚆 Interurbán járatok (Kézdivásárhely / Szentgyörgy)",
         "ful_szentgyorgy": "🚌 Szentgyörgy (Multitrans)", "ful_taxi": "🚕 Taxi elérhetőségek",
         "kereses_fejlec": "🔍 Útvonal keresése", "honnan": "Honnan indulnál?", "hova": "Hova utaznál?",
+        "indulas_cimke": "Indulás", "cel_cimke": "Célállomás",
         "gomb": "Járatok keresése", "hiba_ugyanaz": "Az indulási és az érkezési helyszín nem lehet azonos!",
         "talalat": "Találatok", "nincs_jarat": "Nem találtunk közvetlen járatot. Átszállásos lehetőségek:",
         "nincs_semmi": "Nem találtunk sem közvetlen, sem átszállásos járatot.", "buszok": "🚌 Buszjáratok",
@@ -115,6 +117,7 @@ SZOTAR = {
         "ful_helyi": "🚌 Curse locale Covasna", "ful_tavolsagi": "🚆 Curse interurbane (Tg. Secuiesc / Sf. Gheorghe)",
         "ful_szentgyorgy": "🚌 Sf. Gheorghe (Multitrans)", "ful_taxi": "🚕 Contacte Taxi",
         "kereses_fejlec": "🔍 Căutare rute", "honnan": "Locație plecare:", "hova": "Locație destinație:",
+        "indulas_cimke": "Plecare", "cel_cimke": "Destinație",
         "gomb": "Caută curse", "hiba_ugyanaz": "Locația de plecare și cea de destinație nu pot fi identice!",
         "talalat": "Rezultate", "nincs_jarat": "Nu am găsit curse directe. Opțiuni cu schimb:",
         "nincs_semmi": "Nu am găsit nicio cursă directă sau cu schimb.", "buszok": "🚌 Curse de autobuz",
@@ -152,6 +155,7 @@ SZOTAR = {
         "ful_helyi": "🚌 Covasna Local Buses", "ful_tavolsagi": "🚆 Intercity Rides (Târgu Secuiesc / Sf. Gheorghe)",
         "ful_szentgyorgy": "🚌 Sf. Gheorghe Local (Multitrans)", "ful_taxi": "🚕 Taxi Contacts",
         "kereses_fejlec": "🔍 Search Routes", "honnan": "Departure location:", "hova": "Destination location:",
+        "indulas_cimke": "Departure", "cel_cimke": "Destination",
         "gomb": "Search Rides", "hiba_ugyanaz": "Departure and destination locations cannot be the same!",
         "talalat": "Results", "nincs_jarat": "No direct rides found. Options with transfer:",
         "nincs_semmi": "No direct or connecting rides found.", "buszok": "🚌 Bus Services",
@@ -414,7 +418,14 @@ def render_helyi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
         return
     most_perc = aktualis_perc_most()
     talalatok = [j for j in rendszer.jaratok if j.tipus == "Helyi Busz" and j.honnan == helyi_honnan and j.hova == helyi_hova]
-    st.markdown(f"### {t['talalat']}: `{helyi_nev(helyi_honnan, nyelv)}` ➔ `{helyi_nev(helyi_hova, nyelv)}`")
+    megjelenit_utvonal_fejlec(
+        cimke=t["talalat"],
+        honnan=helyi_nev(helyi_honnan, nyelv),
+        hova=helyi_nev(helyi_hova, nyelv),
+        honnan_cimke=t["indulas_cimke"],
+        hova_cimke=t["cel_cimke"],
+        kozlekedes_ikon="🚌",
+    )
     if talalatok:
         st.markdown(f"#### {t['kozvetlen']}")
         zold_indexek = sorted(kovetkezo_5_index_keszlet([b.indulas for b in talalatok], most_perc))
@@ -504,7 +515,7 @@ def render_helyi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
         st.dataframe(
             formaz_menetrend_tabla(
                 pd.DataFrame(atsz_sorok),
-                szurke_indexek=szurke_atsz_indexek,
+                szurke_indexek=szurke_atszallas_indexek,
                 narancs_indexek=narancs_atsz_indexek,
                 zold_indexek=zold_atsz_indexek,
             ),
@@ -540,7 +551,14 @@ def render_tavolsagi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
         return
     most_perc = aktualis_perc_most()
     talalatok = [j for j in rendszer.jaratok if j.tipus in ["Busz", "Vonat"] and j.honnan == tav_honnan and j.hova == tav_hova]
-    st.markdown(f"### {t['talalat']}: `{valasztott_honnan_nev}` ➔ `{valasztott_hova_nev}`")
+    megjelenit_utvonal_fejlec(
+        cimke=t["talalat"],
+        honnan=valasztott_honnan_nev,
+        hova=valasztott_hova_nev,
+        honnan_cimke=t["indulas_cimke"],
+        hova_cimke=t["cel_cimke"],
+        kozlekedes_ikon="🚆",
+    )
     buszok = [j for j in talalatok if j.tipus == "Busz"]
     vonatok = [j for j in talalatok if j.tipus == "Vonat"]
     if not (buszok or vonatok):
@@ -772,7 +790,14 @@ def render_szentgyorgy(t: dict, nyelv: str) -> None:
                             "nincs_hetvegen": nincs_hetvegen,
                         })
     talalatok.sort(key=lambda x: ido_perc(x["indulas"]))
-    st.markdown(f"### {t['talalat']}: `{szentgyorgy_honnan}` ➔ `{szentgyorgy_hova}`")
+    megjelenit_utvonal_fejlec(
+        cimke=t["talalat"],
+        honnan=szentgyorgy_honnan,
+        hova=szentgyorgy_hova,
+        honnan_cimke=t["indulas_cimke"],
+        hova_cimke=t["cel_cimke"],
+        kozlekedes_ikon="🚌",
+    )
     if talalatok:
         st.markdown(f"**{t['talalatok_szama']}:** {len(talalatok)}")
         zold_idx = sorted(kovetkezo_5_index_keszlet([j["indulas"] for j in talalatok], most_perc))

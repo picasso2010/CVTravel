@@ -1,6 +1,18 @@
-﻿from pathlib import Path
+﻿import base64
+from pathlib import Path
 import pandas as pd
 import streamlit as st
+
+CIMER_FAJLOK = {
+    "Kovászna": "cv_cimer.png",
+    "Covasna": "cv_cimer.png",
+    "Kézdivásárhely": "k_cimer.png",
+    "Kézdi": "k_cimer.png",
+    "Târgu Secuiesc": "k_cimer.png",
+    "Sepsiszentgyörgy": "sf_cimer.png",
+    "Szentgyörgy": "sf_cimer.png",
+    "Sfântu Gheorghe": "sf_cimer.png",
+}
 
 
 def alkalmaz_stilus(fajl_nev: str = "style.css") -> None:
@@ -56,6 +68,73 @@ def megjelenit_taxi_kartya(nev: str, varos: str, telefonok: list[str]) -> None:
     )
 
 
+@st.cache_data(show_spinner=False)
+def _cimer_data_uri(varos_nev: str) -> str | None:
+    fajl = CIMER_FAJLOK.get((varos_nev or "").strip())
+    if not fajl:
+        return None
+    utvonal = Path(__file__).parent / fajl
+    if not utvonal.exists():
+        return None
+    b64 = base64.b64encode(utvonal.read_bytes()).decode("ascii")
+    return f"data:image/png;base64,{b64}"
+
+
+def megjelenit_utvonal_fejlec(
+    cimke: str,
+    honnan: str,
+    hova: str,
+    honnan_cimke: str = "Indulás",
+    hova_cimke: str = "Célállomás",
+    kozlekedes_ikon: str = "➔",
+) -> None:
+    uri_honnan = _cimer_data_uri(honnan)
+    uri_hova = _cimer_data_uri(hova)
+
+    bal_cimer = (
+        f'<img class="route-crest-img" src="{uri_honnan}" alt="{honnan}" />'
+        if uri_honnan
+        else '<div class="route-crest-fallback">🏛️</div>'
+    )
+    jobb_cimer = (
+        f'<img class="route-crest-img" src="{uri_hova}" alt="{hova}" />'
+        if uri_hova
+        else '<div class="route-crest-fallback">🏛️</div>'
+    )
+
+    st.markdown(
+        f"""
+        <div class="route-banner">
+            <div class="route-banner-top">{cimke}</div>
+            <div class="route-banner-grid">
+                <div class="route-city-box">
+                    <div class="route-crest-wrap">{bal_cimer}</div>
+                    <div class="route-city-meta">
+                        <div class="route-city-name">{honnan}</div>
+                        <span class="route-city-tag">{honnan_cimke}</span>
+                    </div>
+                </div>
+                <div class="route-connector" aria-hidden="true">
+                    <span class="route-dot"></span>
+                    <span class="route-line"></span>
+                    <span class="route-vehicle">{kozlekedes_ikon}</span>
+                    <span class="route-line"></span>
+                    <span class="route-arrow">›</span>
+                </div>
+                <div class="route-city-box route-city-box--right">
+                    <div class="route-crest-wrap">{jobb_cimer}</div>
+                    <div class="route-city-meta">
+                        <div class="route-city-name">{hova}</div>
+                        <span class="route-city-tag route-city-tag--dest">{hova_cimke}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def formaz_menetrend_tabla(
     df: pd.DataFrame,
     szurke_indexek: list[int] | None = None,
@@ -82,7 +161,8 @@ def formaz_menetrend_tabla(
         return ["background-color: #050a14; color: #fb923c;"] * len(row)
 
     return df.style.apply(szinez_sor, axis=1)
-    
+
+
 def formaz_narancs_soros_tabla(df: pd.DataFrame, narancs_indexek: list[int]):
     return formaz_menetrend_tabla(df, narancs_indexek=narancs_indexek)
 
