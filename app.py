@@ -91,7 +91,7 @@ SZOTAR = {
         "hetvegi_magyarazat": "🟠 Narancssárga sorok / kiemelés: ezek a járatok nem közlekednek hétvégén, illetve ünnepnapokon.",
         "urlap_cim": "✈️ Új járat javaslása", "urlap_szoveg": "Hiányzó járatot találtál? Küldd el nekünk!",
         "urlap_gomb": "Beküldési űrlap", "szentgyorgy_cim": "Sepsiszentgyörgy Helyi Menetrend",
-        "szentgyorgy_alcim": "Multitrans okos kereső (Időalapú rendezés)",
+        "szentgyorgy_alcim": "Multitrans kereső (Időalapú rendezés)",
         "apk_cim": "📱 Android alkalmazás offline móddal",
         "apk_leiras": "A sepsiszentgyörgyi helyi járatok offline is böngészhetők telefonon a CVTravel Android appal.",
         "apk_gomb": "⬇️ Android alkalmazás letöltése", "frissites_sikeres": "A menetrend sikeresen frissítve!",
