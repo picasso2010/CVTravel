@@ -69,15 +69,19 @@ def megjelenit_taxi_kartya(nev: str, varos: str, telefonok: list[str]) -> None:
 
 
 @st.cache_data(show_spinner=False)
-def _cimer_data_uri(varos_nev: str) -> str | None:
-    fajl = CIMER_FAJLOK.get((varos_nev or "").strip())
-    if not fajl:
+def _kep_data_uri(fajl_nev: str | None) -> str | None:
+    if not fajl_nev:
         return None
-    utvonal = Path(__file__).parent / fajl
+    utvonal = Path(__file__).parent / fajl_nev.strip()
     if not utvonal.exists():
         return None
     b64 = base64.b64encode(utvonal.read_bytes()).decode("ascii")
     return f"data:image/png;base64,{b64}"
+
+
+def _cimer_data_uri(varos_nev: str) -> str | None:
+    fajl = CIMER_FAJLOK.get((varos_nev or "").strip())
+    return _kep_data_uri(fajl)
 
 
 def megjelenit_utvonal_fejlec(
@@ -87,9 +91,11 @@ def megjelenit_utvonal_fejlec(
     honnan_cimke: str = "Indulás",
     hova_cimke: str = "Célállomás",
     kozlekedes_ikon: str = "➔",
+    kozlekedes_cimer_fajl: str | None = None,
 ) -> None:
     uri_honnan = _cimer_data_uri(honnan)
     uri_hova = _cimer_data_uri(hova)
+    uri_kozep = _kep_data_uri(kozlekedes_cimer_fajl)
 
     bal_cimer = (
         f'<img class="route-crest-img" src="{uri_honnan}" alt="{honnan}" />'
@@ -100,6 +106,11 @@ def megjelenit_utvonal_fejlec(
         f'<img class="route-crest-img" src="{uri_hova}" alt="{hova}" />'
         if uri_hova
         else '<div class="route-crest-fallback">🏛️</div>'
+    )
+    kozep_elem = (
+        f'<img class="route-vehicle-img" src="{uri_kozep}" alt="" />'
+        if uri_kozep
+        else f'<span class="route-vehicle">{kozlekedes_ikon}</span>'
     )
 
     st.markdown(
@@ -117,7 +128,7 @@ def megjelenit_utvonal_fejlec(
                 <div class="route-connector" aria-hidden="true">
                     <span class="route-dot"></span>
                     <span class="route-line"></span>
-                    <span class="route-vehicle">{kozlekedes_ikon}</span>
+                    {kozep_elem}
                     <span class="route-line"></span>
                     <span class="route-arrow">→</span>
                 </div>

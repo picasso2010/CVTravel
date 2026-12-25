@@ -424,7 +424,7 @@ def render_helyi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
         hova=helyi_nev(helyi_hova, nyelv),
         honnan_cimke=t["indulas_cimke"],
         hova_cimke=t["cel_cimke"],
-        kozlekedes_ikon="🚌",
+        kozlekedes_cimer_fajl="cv_cimer.png",
     )
     if talalatok:
         st.markdown(f"#### {t['kozvetlen']}")

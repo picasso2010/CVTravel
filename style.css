@@ -318,6 +318,13 @@ div[data-baseweb="input"] > div:focus-within {
     color: var(--accent-orange-bright) !important;
 }
 
+.route-vehicle-img {
+    width: 34px;
+    height: 40px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.35));
+}
+
 .route-arrow {
     font-size: 1.85rem;
     font-weight: 700;
