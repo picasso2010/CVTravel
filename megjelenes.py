@@ -84,6 +84,32 @@ def _cimer_data_uri(varos_nev: str) -> str | None:
     return _kep_data_uri(fajl)
 
 
+def megjelenit_oldalsav_cimer_stilus(fajl_nev: str = "cv_cimer.png") -> None:
+    uri = _kep_data_uri(fajl_nev)
+    if not uri:
+        return
+    st.markdown(
+        f"""
+        <style>
+        [data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2) > div:first-child {{
+            display: none !important;
+        }}
+        [data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2)::before {{
+            content: "";
+            flex: 0 0 22px;
+            width: 22px;
+            height: 26px;
+            margin-right: 10px;
+            background: url("{uri}") center / contain no-repeat;
+            filter: drop-shadow(0 0 4px rgba(251, 146, 60, 0.35));
+            align-self: center;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def megjelenit_utvonal_fejlec(
     cimke: str,
     honnan: str,
