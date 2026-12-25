@@ -122,38 +122,35 @@ def megjelenit_utvonal_fejlec(
         else ""
     )
 
-    st.markdown(
-        f"""
-        <div class="route-banner">
-            <div class="route-banner-top">{cimke}</div>
-            <div class="route-banner-grid">
-                <div class="route-city-box">
-                    {bal_cimer}
-                    <div class="route-city-meta">
-                        <div class="route-city-name">{honnan}</div>
-                        <span class="route-city-tag">{honnan_cimke}</span>
-                    </div>
-                </div>
-                <div class="route-connector" aria-hidden="true">
-                    <span class="route-dot"></span>
-                    <span class="route-line"></span>
-                    <span class="route-vehicle">{kozlekedes_ikon}</span>
-                    <span class="route-line"></span>
-                    <span class="route-arrow">→</span>
-                </div>
-                <div class="route-city-box route-city-box--right">
-                    {jobb_cimer}
-                    <div class="route-city-meta">
-                        <div class="route-city-name">{hova}</div>
-                        <span class="route-city-tag route-city-tag--dest">{hova_cimke}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    html = (
+        f'<div class="route-banner">'
+        f'<div class="route-banner-top">{cimke}</div>'
+        f'<div class="route-banner-grid">'
+        f'<div class="route-city-box">'
+        f'{bal_cimer}'
+        f'<div class="route-city-meta">'
+        f'<div class="route-city-name">{honnan}</div>'
+        f'<span class="route-city-tag">{honnan_cimke}</span>'
+        f'</div>'
+        f'</div>'
+        f'<div class="route-connector" aria-hidden="true">'
+        f'<span class="route-dot"></span>'
+        f'<span class="route-line"></span>'
+        f'<span class="route-vehicle">{kozlekedes_ikon}</span>'
+        f'<span class="route-line"></span>'
+        f'<span class="route-arrow">→</span>'
+        f'</div>'
+        f'<div class="route-city-box route-city-box--right">'
+        f'{jobb_cimer}'
+        f'<div class="route-city-meta">'
+        f'<div class="route-city-name">{hova}</div>'
+        f'<span class="route-city-tag route-city-tag--dest">{hova_cimke}</span>'
+        f'</div>'
+        f'</div>'
+        f'</div>'
+        f'</div>'
     )
-
+    st.markdown(html, unsafe_allow_html=True)
 
 def formaz_menetrend_tabla(
     df: pd.DataFrame,
