@@ -63,6 +63,13 @@ HELYI_HELYSZIN_FORDITASOK = {
         "Gara": "Train Station",
     },
 }
+NYELV_KODOK = {
+    "hu": "Magyar",
+    "ro": "Română",
+    "en": "English",
+}
+NYELV_TO_KOD = {v: k for k, v in NYELV_KODOK.items()}
+NYELVEK = ["Magyar", "Română", "English"]
 TAXI_ADATOK = [
     {"varos_kulcs": "varos_kovaszna", "nev": "Tóth József", "telefonok": ["0740074870"]},
     {"varos_kulcs": "varos_kovaszna", "nev": "Beder Csaba", "telefonok": ["0745298037"]},
@@ -1001,6 +1008,9 @@ def render_taxi(t: dict) -> None:
 
 
 def main() -> None:
+    qp_lang = (st.query_params.get("lang") or "").strip().lower()
+    kezdo_nyelv = NYELV_KODOK.get(qp_lang, "Magyar")
+
     st.set_page_config(
         page_title="Utazás",
         page_icon="✈️",
@@ -1010,13 +1020,29 @@ def main() -> None:
     alkalmaz_stilus("style.css")
     st.session_state.setdefault("frissitett_datumok", {})
     json_ellenorzes_es_letoltes()
+
+    if "nyelv_valaszto" not in st.session_state:
+        st.session_state["nyelv_valaszto"] = kezdo_nyelv
+    elif qp_lang in NYELV_KODOK and st.session_state["nyelv_valaszto"] != kezdo_nyelv:
+        st.session_state["nyelv_valaszto"] = kezdo_nyelv
+
     if os.path.exists("Logo.jpeg"):
         try:
             st.sidebar.image("Logo.jpeg", use_container_width=True)
         except TypeError:
             st.sidebar.image("Logo.jpeg", use_column_width=True)
     st.sidebar.markdown("### 🌐 Nyelv / Limba / Language")
-    valasztott_nyelv = st.sidebar.selectbox("Nyelv", ["Magyar", "Română", "English"], label_visibility="collapsed")
+    valasztott_nyelv = st.sidebar.selectbox(
+        "Nyelv",
+        NYELVEK,
+        key="nyelv_valaszto",
+        label_visibility="collapsed",
+    )
+
+    aktiv_kod = NYELV_TO_KOD[valasztott_nyelv]
+    if st.query_params.get("lang") != aktiv_kod:
+        st.query_params["lang"] = aktiv_kod
+
     t = SZOTAR[valasztott_nyelv]
     st.sidebar.markdown("---")
     st.sidebar.markdown(f"### {t['menu_cim']}")
