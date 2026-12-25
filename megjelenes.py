@@ -122,6 +122,26 @@ def megjelenit_utvonal_fejlec(
         else ""
     )
 
+    ikon = (kozlekedes_ikon or "").strip()
+    if ikon:
+        connector_html = (
+            f'<div class="route-connector" aria-hidden="true">'
+            f'<span class="route-dot"></span>'
+            f'<span class="route-line"></span>'
+            f'<span class="route-vehicle">{ikon}</span>'
+            f'<span class="route-line"></span>'
+            f'<span class="route-arrow">→</span>'
+            f'</div>'
+        )
+    else:
+        connector_html = (
+            '<div class="route-connector route-connector--solid" aria-hidden="true">'
+            '<span class="route-dot"></span>'
+            '<span class="route-line route-line--full"></span>'
+            '<span class="route-arrow">→</span>'
+            '</div>'
+        )
+
     html = (
         f'<div class="route-banner">'
         f'<div class="route-banner-top">{cimke}</div>'
@@ -133,13 +153,7 @@ def megjelenit_utvonal_fejlec(
         f'<span class="route-city-tag">{honnan_cimke}</span>'
         f'</div>'
         f'</div>'
-        f'<div class="route-connector" aria-hidden="true">'
-        f'<span class="route-dot"></span>'
-        f'<span class="route-line"></span>'
-        f'<span>{kozlekedes_ikon}</span>'
-        f'<span class="route-line"></span>'
-        f'<span class="route-arrow">→</span>'
-        f'</div>'
+        f'{connector_html}'
         f'<div class="route-city-box route-city-box--right">'
         f'{jobb_cimer}'
         f'<div class="route-city-meta">'
@@ -149,11 +163,6 @@ def megjelenit_utvonal_fejlec(
         f'</div>'
         f'</div>'
         f'</div>'
-    )
-    jarmu_html = (
-        f'<span class="route-vehicle">{kozlekedes_ikon}</span>'
-        if kozlekedes_ikon
-        else ""
     )
     st.markdown(html, unsafe_allow_html=True)
 
