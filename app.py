@@ -504,7 +504,7 @@ def render_helyi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
         st.dataframe(
             formaz_menetrend_tabla(
                 pd.DataFrame(atsz_sorok),
-                szurke_indexek=szurke_atszallas_indexek,
+                szurke_indexek=szurke_atsz_indexek,
                 narancs_indexek=narancs_atsz_indexek,
                 zold_indexek=zold_atsz_indexek,
             ),
@@ -530,7 +530,7 @@ def render_tavolsagi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
         st.session_state["tav_hova"] = cel_opciok[0] if cel_opciok else None
     with col4:
         valasztott_hova_nev = st.selectbox(t["hova"], cel_opciok, key="tav_hova")
-    tav_honnan, tav_hova = varosok[valasztott_honnan_nev], varosok[valasztott_hova_nev]    
+    tav_honnan, tav_hova = varosok[valasztott_honnan_nev], varosok[valasztott_hova_nev]
     st.markdown("<br>", unsafe_allow_html=True)
     if not st.button(t["gomb"], key="gomb_tav"):
         return
@@ -641,7 +641,14 @@ def render_szentgyorgy(t: dict, nyelv: str) -> None:
     with cols[1]:
         if os.path.exists(APK_FILENAME):
             with open(APK_FILENAME, "rb") as apk_file:
-                st.download_button(label=t["apk_gomb"], data=apk_file, file_name=APK_FILENAME, mime="application/vnd.android.package-archive", key="btn_download_apk_local", use_container_width=True)
+                st.download_button(
+                    label=t["apk_gomb"],
+                    data=apk_file,
+                    file_name=APK_FILENAME,
+                    mime="application/vnd.android.package-archive",
+                    key="btn_download_apk_local",
+                    use_container_width=True,
+                )
         else:
             st.link_button(t["apk_gomb"], APK_URL, use_container_width=True)
     if admin_engedelyezve:
@@ -649,17 +656,36 @@ def render_szentgyorgy(t: dict, nyelv: str) -> None:
             extrage_utvonal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extrage.py")
             if st.button(t["frissites_multitrans_gomb"], key="btn_frissites_multitrans", use_container_width=True):
                 if not os.path.exists(extrage_utvonal):
-                    st.session_state["multitrans_statusz"] = {"ok": False, "uzenet": f"{t['frissites_hiba']} (`extrage.py` nem található)", "reszlet": ""}
+                    st.session_state["multitrans_statusz"] = {
+                        "ok": False,
+                        "uzenet": f"{t['frissites_hiba']} (`extrage.py` nem található)",
+                        "reszlet": "",
+                    }
                     st.rerun()
                 with st.spinner(t["frissites_folyamatban"]):
-                    eredmeny = subprocess.run([sys.executable, extrage_utvonal], cwd=os.path.dirname(os.path.abspath(__file__)), capture_output=True, text=True, encoding="utf-8", errors="replace")
+                    eredmeny = subprocess.run(
+                        [sys.executable, extrage_utvonal],
+                        cwd=os.path.dirname(os.path.abspath(__file__)),
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                    )
                 most = most_helyi_ido()
                 ido_most = most.strftime("%H:%M:%S")
                 if eredmeny.returncode == 0 and os.path.exists(JSON_FILENAME):
                     st.session_state["frissitett_datumok"]["szentgyorgy"] = most.strftime("%Y-%m-%d %H:%M")
-                    st.session_state["multitrans_statusz"] = {"ok": True, "uzenet": f"{t['frissites_sikeres']} ({ido_most})", "reszlet": ""}
+                    st.session_state["multitrans_statusz"] = {
+                        "ok": True,
+                        "uzenet": f"{t['frissites_sikeres']} ({ido_most})",
+                        "reszlet": "",
+                    }
                 else:
-                    st.session_state["multitrans_statusz"] = {"ok": False, "uzenet": f"{t['frissites_hiba']} ({ido_most})", "reszlet": (eredmeny.stderr or "").strip()}
+                    st.session_state["multitrans_statusz"] = {
+                        "ok": False,
+                        "uzenet": f"{t['frissites_hiba']} ({ido_most})",
+                        "reszlet": (eredmeny.stderr or "").strip(),
+                    }
                 st.rerun()
         with cols[3]:
             if st.button(t["elrejtes_gomb"], key="btn_elrejt_multitrans", use_container_width=True):
@@ -670,28 +696,46 @@ def render_szentgyorgy(t: dict, nyelv: str) -> None:
         _, pin_col, _ = st.columns([0.3, 0.4, 0.3])
         with pin_col:
             with st.expander("🔐", expanded=False):
-                megadott_pin = st.text_input("PIN", type="password", key="multitrans_admin_pin_input", label_visibility="collapsed", placeholder="PIN")
+                megadott_pin = st.text_input(
+                    "PIN",
+                    type="password",
+                    key="multitrans_admin_pin_input",
+                    label_visibility="collapsed",
+                    placeholder="PIN",
+                )
                 if megadott_pin:
                     if megadott_pin == beallitott_pin:
                         st.session_state["multitrans_admin_feloldva"] = True
                         st.rerun()
                     st.error(t["hibas_pin"])
     st.markdown("<br>", unsafe_allow_html=True)
+
     multitrans_adatok = adatok_betoltese_multitrans()
     all_stations = sorted({s["hu"] for s in multitrans_adatok if "hu" in s})
-    all_destinations = sorted({line["dest"] for s in multitrans_adatok for line in s.get("lines", [])})
+    all_destinations = sorted({line["dest"] for s in multitrans_adatok for line in s.get("lines", []) if "dest" in line})
     col5, col6 = st.columns(2)
     with col5:
         st.markdown(f"**{t['honnan']}**")
-        szuro_from = st.text_input(t["szuro_honnan"], key=f"szuro_from_input_{nyelv}", placeholder=t["szuro_from_placeholder"]).strip().lower()
-        szurt_allomasok = [stn for stn in all_stations if szuro_from in stn.lower()] if szuro_from else all_stations
-        szentgyorgy_honnan = st.selectbox("Válaszd ki a megállót", szurt_allomasok or all_stations, key="select_honnan_st", label_visibility="collapsed")
+        szentgyorgy_honnan = st.selectbox(
+            "Válaszd ki a megállót",
+            all_stations,
+            key="select_honnan_st",
+            label_visibility="collapsed",
+        )
     with col6:
         st.markdown(f"**{t['hova']}**")
-        szuro_to = st.text_input(t["szuro_hova"], key=f"szuro_to_input_{nyelv}", placeholder=t["szuro_to_placeholder"]).strip().lower()
-        szurt_celok = [dst for dst in all_destinations if szuro_to in dst.lower()] if szuro_to else all_destinations
-        szentgyorgy_hova = st.selectbox("Válaszd ki a célállomást", szurt_celok or all_destinations, key="select_hova_st", label_visibility="collapsed")
-    st.markdown("<br>", unsafe_allow_html=True)
+        szentgyorgy_hova = st.selectbox(
+            "Válaszd ki a célállomást",
+            all_destinations,
+            key="select_hova_st",
+            label_visibility="collapsed",
+        )
+
+    if not szentgyorgy_honnan or not szentgyorgy_hova:
+        st.info(t["nincs_semmi"])
+        kiir_frissitesi_datum("szentgyorgy", t)
+        return
+
     if not st.button(t["gomb"], key="gomb_szentgyorgy"):
         return
     st.markdown("---")
@@ -810,7 +854,14 @@ def render_szentgyorgy(t: dict, nyelv: str) -> None:
         atszallasok.sort(key=lambda x: ido_perc(x["1. Indulás"]))
         unique_atszallasok, latott = [], set()
         for item in atszallasok:
-            kulcs = (item["1. Indulás"], item["Vonal 1"], item["Átszállási hely"], item["2. Indulás"], item["Vonal 2"], item["Célállomás"])
+            kulcs = (
+                item["1. Indulás"],
+                item["Vonal 1"],
+                item["Átszállási hely"],
+                item["2. Indulás"],
+                item["Vonal 2"],
+                item["Célállomás"],
+            )
             if kulcs not in latott:
                 latott.add(kulcs)
                 unique_atszallasok.append(item)
@@ -921,6 +972,7 @@ def render_taxi(t: dict) -> None:
             )
 
         megjelenit_taxi_varos_lista(taxik)
+
 
 def main() -> None:
     st.set_page_config(
