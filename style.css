@@ -665,3 +665,10 @@ header[data-testid="stHeader"],
     display: none !important;
     visibility: hidden !important;
 }
+.route-connector--solid {
+    gap: 0;
+}
+
+.route-line--full {
+    width: clamp(64px, 11vw, 150px);
+}
