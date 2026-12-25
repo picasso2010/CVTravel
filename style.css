@@ -209,16 +209,19 @@ div[data-baseweb="input"] > div:focus-within {
     background-color: var(--bg-card) !important;
 }
 
-/* Útvonal-fejléc (minta.png arányaihoz igazítva) */
+/* Útvonal-fejléc */
 .route-banner {
     background: linear-gradient(90deg, rgba(11, 35, 64, 0.92) 0%, rgba(36, 23, 14, 0.86) 55%, rgba(62, 34, 14, 0.92) 100%);
     border: 1.5px solid rgba(251, 146, 60, 0.72);
     border-radius: 16px;
-    padding: 18px 28px 20px 28px;
+    padding: 18px 24px 20px 24px;
     margin: 12px 0 20px 0;
     box-shadow:
         0 0 0 1px rgba(251, 146, 60, 0.14),
         0 14px 34px -18px rgba(251, 146, 60, 0.55);
+    overflow: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .route-banner-top {
@@ -231,19 +234,18 @@ div[data-baseweb="input"] > div:focus-within {
 }
 
 .route-banner-grid {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: center;
-    gap: clamp(18px, 3.2vw, 48px);
-    flex-wrap: nowrap;
+    gap: clamp(12px, 2.2vw, 28px);
+    width: 100%;
 }
 
 .route-city-box {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
-    flex: 0 1 auto;
 }
 
 .route-city-box--right {
@@ -270,20 +272,18 @@ div[data-baseweb="input"] > div:focus-within {
     filter: drop-shadow(0 0 10px rgba(251, 146, 60, 0.25)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
 }
 
-.route-crest-fallback {
-    font-size: 2rem;
-}
-
 .route-city-meta {
     min-width: 0;
+    flex: 1 1 auto;
 }
 
 .route-city-name {
-    font-size: clamp(1.15rem, 1.75vw, 1.6rem);
+    font-size: clamp(1rem, 1.45vw, 1.38rem);
     font-weight: 800;
     color: #f8fafc !important;
-    line-height: 1.15;
-    white-space: nowrap;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .route-city-tag {
@@ -307,8 +307,8 @@ div[data-baseweb="input"] > div:focus-within {
 .route-connector {
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex: 0 0 auto;
+    gap: 6px;
+    flex-shrink: 0;
     padding: 0 4px;
 }
 
@@ -321,7 +321,7 @@ div[data-baseweb="input"] > div:focus-within {
 }
 
 .route-line {
-    width: clamp(34px, 5vw, 72px);
+    width: clamp(18px, 3vw, 48px);
     height: 3px;
     border-radius: 999px;
     background: linear-gradient(90deg, var(--accent-orange), #fdba74);
@@ -568,8 +568,7 @@ div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"]:a
     }
 
     .route-banner-grid {
-        flex-direction: column;
-        align-items: stretch;
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
     }
 

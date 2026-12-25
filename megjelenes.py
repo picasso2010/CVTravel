@@ -112,14 +112,14 @@ def megjelenit_utvonal_fejlec(
     uri_hova = _cimer_data_uri(hova)
 
     bal_cimer = (
-        f'<img class="route-crest-img" src="{uri_honnan}" alt="{honnan}" />'
+        f'<div class="route-crest-wrap"><img class="route-crest-img" src="{uri_honnan}" alt="{honnan}" /></div>'
         if uri_honnan
-        else '<div class="route-crest-fallback">🏛️</div>'
+        else ""
     )
     jobb_cimer = (
-        f'<img class="route-crest-img" src="{uri_hova}" alt="{hova}" />'
+        f'<div class="route-crest-wrap"><img class="route-crest-img" src="{uri_hova}" alt="{hova}" /></div>'
         if uri_hova
-        else '<div class="route-crest-fallback">🏛️</div>'
+        else ""
     )
 
     st.markdown(
@@ -128,7 +128,7 @@ def megjelenit_utvonal_fejlec(
             <div class="route-banner-top">{cimke}</div>
             <div class="route-banner-grid">
                 <div class="route-city-box">
-                    <div class="route-crest-wrap">{bal_cimer}</div>
+                    {bal_cimer}
                     <div class="route-city-meta">
                         <div class="route-city-name">{honnan}</div>
                         <span class="route-city-tag">{honnan_cimke}</span>
@@ -142,7 +142,7 @@ def megjelenit_utvonal_fejlec(
                     <span class="route-arrow">→</span>
                 </div>
                 <div class="route-city-box route-city-box--right">
-                    <div class="route-crest-wrap">{jobb_cimer}</div>
+                    {jobb_cimer}
                     <div class="route-city-meta">
                         <div class="route-city-name">{hova}</div>
                         <span class="route-city-tag route-city-tag--dest">{hova_cimke}</span>
