@@ -48,18 +48,18 @@ TAVOLSAGI_HELYSZINEK = {
 }
 HELYI_HELYSZIN_FORDITASOK = {
     "Magyar": {
-        "Centru": "Városközpont - Gábor Áron utca",
-        "Voinesti": "Vajnafalva - Mihai Eminescu utca",
+        "Centru": "Városközpont - Dozsa György utca, 1 szám",
+        "Voinesti": "Vajnafalva - Mihai Eminescu utca 225 szám",
         "Gara": "Vasutállomás - Állomás utca",
     },
     "Română": {
-        "Centru": "Centru - str. Gábor Áron",
-        "Voinesti": "Voinesti - Spitalul de cardiologie - str. Mihai Eminescu",
+        "Centru": "Centru - str. Gheorghiu Doja, nr.1",
+        "Voinesti": "Voinesti - Spitalul de cardiologie - str. Mihai Eminescu, nr. 225",
         "Gara": "Gara CFR - str. Garii",
     },
     "English": {
-        "Centru": "City center",
-        "Voinesti": "Voinesti - Cardiology Hospital - Mihai Eminescu Street",
+        "Centru": "City center , str.Gheorghiu Doja, nr.1",
+        "Voinesti": "Voinesti - Cardiology Hospital - Mihai Eminescu Street no 225",
         "Gara": "Train Station",
     },
 }
