@@ -14,6 +14,7 @@ from megjelenes import (
     formaz_menetrend_tabla,
     formaz_narancs_soros_tabla,
     megjelenit_apk_kartya,
+    megjelenit_cim_cimerrel,
     megjelenit_frissitesi_datum,
     megjelenit_narancs_jelmagyarazat,
     megjelenit_taxi_kartya,
@@ -76,7 +77,7 @@ TAXI_ADATOK = [
 SZOTAR = {
     "Magyar": {
         "cim": "Tömegközlekedés", "alcim": "Kovászna — Kézdivásárhely — Szentgyörgy", "menu_cim": "🧭 Navigáció",
-        "ful_helyi": "🚌 Kovásznai helyi járatok", "ful_tavolsagi": "🚆 Interurbán járatok (Kézdivásárhely / Szentgyörgy)",
+        "ful_helyi": "Kovásznai helyi járatok", "ful_tavolsagi": "🚆 Interurbán járatok (Kézdivásárhely / Szentgyörgy)",
         "ful_szentgyorgy": "🚌 Szentgyörgy (Multitrans)", "ful_taxi": "🚕 Taxi elérhetőségek",
         "kereses_fejlec": "🔍 Útvonal keresése", "honnan": "Honnan indulnál?", "hova": "Hova utaznál?",
         "indulas_cimke": "Indulás", "cel_cimke": "Célállomás",
@@ -114,7 +115,7 @@ SZOTAR = {
     },
     "Română": {
         "cim": "Transport public", "alcim": "Covasna — Târgu Secuiesc — Sfântu Gheorghe", "menu_cim": "🧭 Navigare",
-        "ful_helyi": "🚌 Curse locale Covasna", "ful_tavolsagi": "🚆 Curse interurbane (Tg. Secuiesc / Sf. Gheorghe)",
+        "ful_helyi": "Curse locale Covasna", "ful_tavolsagi": "🚆 Curse interurbane (Tg. Secuiesc / Sf. Gheorghe)",
         "ful_szentgyorgy": "🚌 Sf. Gheorghe (Multitrans)", "ful_taxi": "🚕 Contacte Taxi",
         "kereses_fejlec": "🔍 Căutare rute", "honnan": "Locație plecare:", "hova": "Locație destinație:",
         "indulas_cimke": "Plecare", "cel_cimke": "Destinație",
@@ -152,7 +153,7 @@ SZOTAR = {
     },
     "English": {
         "cim": "Public transportation", "alcim": "Covasna — Târgu Secuiesc — Sfântu Gheorghe", "menu_cim": "🧭 Navigation",
-        "ful_helyi": "🚌 Covasna Local Buses", "ful_tavolsagi": "🚆 Intercity Rides (Târgu Secuiesc / Sf. Gheorghe)",
+        "ful_helyi": "Covasna Local Buses", "ful_tavolsagi": "🚆 Intercity Rides (Târgu Secuiesc / Sf. Gheorghe)",
         "ful_szentgyorgy": "🚌 Sf. Gheorghe Local (Multitrans)", "ful_taxi": "🚕 Taxi Contacts",
         "kereses_fejlec": "🔍 Search Routes", "honnan": "Departure location:", "hova": "Destination location:",
         "indulas_cimke": "Departure", "cel_cimke": "Destination",
@@ -403,7 +404,7 @@ class UtazasiRendszer:
 
 
 def render_helyi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
-    st.subheader(t["ful_helyi"])
+    megjelenit_cim_cimerrel(t["ful_helyi"], "cv_cimer.png")
     col1, col2 = st.columns(2)
     with col1:
         helyi_honnan = st.selectbox(t["honnan"], HELYI_HELYSZINEK, format_func=lambda k: helyi_nev(k, nyelv), key="helyi_honnan")
@@ -424,7 +425,7 @@ def render_helyi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
         hova=helyi_nev(helyi_hova, nyelv),
         honnan_cimke=t["indulas_cimke"],
         hova_cimke=t["cel_cimke"],
-        kozlekedes_cimer_fajl="cv_cimer.png",
+        kozlekedes_ikon="🚌",
     )
     if talalatok:
         st.markdown(f"#### {t['kozvetlen']}")

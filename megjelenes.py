@@ -84,27 +84,17 @@ def _cimer_data_uri(varos_nev: str) -> str | None:
     return _kep_data_uri(fajl)
 
 
-def megjelenit_oldalsav_cimer_stilus(fajl_nev: str = "cv_cimer.png") -> None:
-    uri = _kep_data_uri(fajl_nev)
+def megjelenit_cim_cimerrel(cim: str, cimer_fajl: str = "cv_cimer.png") -> None:
+    uri = _kep_data_uri(cimer_fajl)
     if not uri:
+        st.subheader(f"🚌 {cim}")
         return
     st.markdown(
         f"""
-        <style>
-        [data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2) > div:first-child {{
-            display: none !important;
-        }}
-        [data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2)::before {{
-            content: "";
-            flex: 0 0 22px;
-            width: 22px;
-            height: 26px;
-            margin-right: 10px;
-            background: url("{uri}") center / contain no-repeat;
-            filter: drop-shadow(0 0 4px rgba(251, 146, 60, 0.35));
-            align-self: center;
-        }}
-        </style>
+        <div class="sub-crest-heading">
+            <img class="sub-crest-img" src="{uri}" alt="" />
+            <span>{cim}</span>
+        </div>
         """,
         unsafe_allow_html=True,
     )
@@ -117,11 +107,9 @@ def megjelenit_utvonal_fejlec(
     honnan_cimke: str = "Indulás",
     hova_cimke: str = "Célállomás",
     kozlekedes_ikon: str = "➔",
-    kozlekedes_cimer_fajl: str | None = None,
 ) -> None:
     uri_honnan = _cimer_data_uri(honnan)
     uri_hova = _cimer_data_uri(hova)
-    uri_kozep = _kep_data_uri(kozlekedes_cimer_fajl)
 
     bal_cimer = (
         f'<img class="route-crest-img" src="{uri_honnan}" alt="{honnan}" />'
@@ -132,11 +120,6 @@ def megjelenit_utvonal_fejlec(
         f'<img class="route-crest-img" src="{uri_hova}" alt="{hova}" />'
         if uri_hova
         else '<div class="route-crest-fallback">🏛️</div>'
-    )
-    kozep_elem = (
-        f'<img class="route-vehicle-img" src="{uri_kozep}" alt="" />'
-        if uri_kozep
-        else f'<span class="route-vehicle">{kozlekedes_ikon}</span>'
     )
 
     st.markdown(
@@ -154,7 +137,7 @@ def megjelenit_utvonal_fejlec(
                 <div class="route-connector" aria-hidden="true">
                     <span class="route-dot"></span>
                     <span class="route-line"></span>
-                    {kozep_elem}
+                    <span class="route-vehicle">{kozlekedes_ikon}</span>
                     <span class="route-line"></span>
                     <span class="route-arrow">→</span>
                 </div>
