@@ -136,7 +136,7 @@ def megjelenit_utvonal_fejlec(
         f'<div class="route-connector" aria-hidden="true">'
         f'<span class="route-dot"></span>'
         f'<span class="route-line"></span>'
-        f'<span class="route-vehicle">{kozlekedes_ikon}</span>'
+        f'<span>{kozlekedes_ikon}</span>'
         f'<span class="route-line"></span>'
         f'<span class="route-arrow">→</span>'
         f'</div>'
