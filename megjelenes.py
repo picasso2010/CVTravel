@@ -119,7 +119,7 @@ def megjelenit_utvonal_fejlec(
                     <span class="route-line"></span>
                     <span class="route-vehicle">{kozlekedes_ikon}</span>
                     <span class="route-line"></span>
-                    <span class="route-arrow">›</span>
+                    <span class="route-arrow">→</span>
                 </div>
                 <div class="route-city-box route-city-box--right">
                     <div class="route-crest-wrap">{jobb_cimer}</div>

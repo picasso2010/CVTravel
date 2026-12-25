@@ -190,30 +190,33 @@ div[data-baseweb="input"] > div:focus-within {
     background-color: var(--bg-card) !important;
 }
 
-/* Útvonal-fejléc (2 város címere + összekötő nyíl) */
+/* Útvonal-fejléc (minta.png arányaihoz igazítva) */
 .route-banner {
-    background: linear-gradient(135deg, rgba(7, 18, 36, 0.94) 0%, rgba(26, 15, 7, 0.92) 100%);
-    border: 1px solid rgba(251, 146, 60, 0.45);
+    background: linear-gradient(90deg, rgba(11, 35, 64, 0.92) 0%, rgba(36, 23, 14, 0.86) 55%, rgba(62, 34, 14, 0.92) 100%);
+    border: 1.5px solid rgba(251, 146, 60, 0.72);
     border-radius: 16px;
-    padding: 16px 20px 18px 20px;
-    margin: 10px 0 18px 0;
-    box-shadow: 0 14px 32px -18px rgba(251, 146, 60, 0.45);
+    padding: 18px 28px 20px 28px;
+    margin: 12px 0 20px 0;
+    box-shadow:
+        0 0 0 1px rgba(251, 146, 60, 0.14),
+        0 14px 34px -18px rgba(251, 146, 60, 0.55);
 }
 
 .route-banner-top {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-muted) !important;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .route-banner-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    display: flex;
     align-items: center;
-    gap: 16px;
+    justify-content: center;
+    gap: clamp(18px, 3.2vw, 48px);
+    flex-wrap: nowrap;
 }
 
 .route-city-box {
@@ -221,36 +224,35 @@ div[data-baseweb="input"] > div:focus-within {
     align-items: center;
     gap: 14px;
     min-width: 0;
+    flex: 0 1 auto;
 }
 
 .route-city-box--right {
-    justify-content: flex-end;
-    text-align: right;
-    flex-direction: row-reverse;
+    flex-direction: row;
+    text-align: left;
 }
 
 .route-crest-wrap {
-    width: 64px;
-    height: 74px;
-    flex: 0 0 64px;
+    width: 66px;
+    height: 78px;
+    flex: 0 0 66px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 14px;
-    background: radial-gradient(circle at 50% 35%, rgba(251, 146, 60, 0.16), rgba(3, 6, 12, 0.72));
-    border: 1px solid rgba(251, 146, 60, 0.35);
-    padding: 4px;
+    background: transparent;
+    border: none;
+    padding: 0;
 }
 
 .route-crest-img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 0 10px rgba(251, 146, 60, 0.25)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
 }
 
 .route-crest-fallback {
-    font-size: 1.8rem;
+    font-size: 2rem;
 }
 
 .route-city-meta {
@@ -258,69 +260,70 @@ div[data-baseweb="input"] > div:focus-within {
 }
 
 .route-city-name {
-    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    font-size: clamp(1.15rem, 1.75vw, 1.6rem);
     font-weight: 800;
-    color: var(--text-main) !important;
-    line-height: 1.2;
+    color: #f8fafc !important;
+    line-height: 1.15;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .route-city-tag {
     display: inline-block;
-    margin-top: 5px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #bae6fd !important;
+    margin-top: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 3px 11px;
+    border-radius: 8px;
+    background: rgba(30, 58, 95, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #cbd5e1 !important;
 }
 
 .route-city-tag--dest {
-    background: rgba(251, 146, 60, 0.18);
-    border-color: rgba(251, 146, 60, 0.45);
+    background: rgba(120, 53, 15, 0.55);
+    border-color: rgba(251, 146, 60, 0.55);
     color: var(--accent-orange-bright) !important;
 }
 
 .route-connector {
     display: flex;
     align-items: center;
-    gap: 6px;
-    min-width: 96px;
+    gap: 8px;
+    flex: 0 0 auto;
+    padding: 0 4px;
 }
 
 .route-dot {
-    width: 9px;
-    height: 9px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     background: var(--accent-orange);
-    box-shadow: 0 0 10px rgba(251, 146, 60, 0.8);
+    box-shadow: 0 0 12px rgba(251, 146, 60, 0.9);
 }
 
 .route-line {
-    flex: 1 1 26px;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(251, 146, 60, 0.35), rgba(251, 146, 60, 0.95));
+    width: clamp(34px, 5vw, 72px);
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-orange), #fdba74);
 }
 
 .route-vehicle {
     font-size: 1.05rem;
     line-height: 1;
-    padding: 4px 7px;
+    padding: 5px 8px;
     border-radius: 8px;
-    background: rgba(251, 146, 60, 0.16);
-    border: 1px solid rgba(251, 146, 60, 0.4);
+    background: rgba(249, 115, 22, 0.22);
+    border: 1px solid rgba(251, 146, 60, 0.65);
+    color: var(--accent-orange-bright) !important;
 }
 
 .route-arrow {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--accent-orange-bright) !important;
-    line-height: 0.8;
-    margin-left: -2px;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #fdba74 !important;
+    line-height: 0.7;
+    margin-left: -4px;
 }
 
 /* APK kártya, jelmagyarázat, dátum */
@@ -542,33 +545,38 @@ div[class*="st-key-taxi_city_card_wrap"] [data-testid="stBaseButton-tertiary"]:a
     }
 
     .route-banner {
-        padding: 14px 14px 16px 14px;
+        padding: 14px 16px 16px 16px;
     }
 
     .route-banner-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
     }
 
+    .route-city-box,
     .route-city-box--right {
-        flex-direction: row;
         justify-content: flex-start;
         text-align: left;
     }
 
     .route-connector {
         justify-content: center;
-        min-width: 0;
         padding: 2px 0;
     }
 
+    .route-line {
+        width: 44px;
+    }
+
     .route-crest-wrap {
-        width: 52px;
-        height: 60px;
-        flex-basis: 52px;
+        width: 54px;
+        height: 64px;
+        flex-basis: 54px;
     }
 
     .route-city-name {
+        font-size: 1.2rem;
         white-space: normal;
     }
 
