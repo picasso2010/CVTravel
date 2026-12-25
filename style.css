@@ -97,8 +97,8 @@ h1, h2, h3, h4, p, label {
 }
 
 .sub-crest-img {
-    width: 24px;
-    height: 28px;
+    width: 48px;
+    height: 56px;
     object-fit: contain;
     flex: 0 0 24px;
     filter: drop-shadow(0 0 5px rgba(251, 146, 60, 0.35));
