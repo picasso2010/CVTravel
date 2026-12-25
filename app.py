@@ -525,9 +525,12 @@ def render_tavolsagi(rendszer: UtazasiRendszer, t: dict, nyelv: str) -> None:
     col3, col4 = st.columns(2)
     with col3:
         valasztott_honnan_nev = st.selectbox(t["honnan"], megjelenitendo, key="tav_honnan")
+    cel_opciok = [nev for nev in megjelenitendo if nev != valasztott_honnan_nev]
+    if st.session_state.get("tav_hova") not in cel_opciok:
+        st.session_state["tav_hova"] = cel_opciok[0] if cel_opciok else None
     with col4:
-        valasztott_hova_nev = st.selectbox(t["hova"], megjelenitendo, key="tav_hova", index=1 if len(megjelenitendo) > 1 else 0)
-    tav_honnan, tav_hova = varosok[valasztott_honnan_nev], varosok[valasztott_hova_nev]
+        valasztott_hova_nev = st.selectbox(t["hova"], cel_opciok, key="tav_hova")
+    tav_honnan, tav_hova = varosok[valasztott_honnan_nev], varosok[valasztott_hova_nev]    
     st.markdown("<br>", unsafe_allow_html=True)
     if not st.button(t["gomb"], key="gomb_tav"):
         return
